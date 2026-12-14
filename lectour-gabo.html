@@ -99,7 +99,7 @@ section { padding: 80px 0; }
 label { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); margin: 14px 0 6px; }
 input, select { width: 100%; padding: 12px 14px; border: 1px solid #d9d0b8; border-radius: 10px; font: 400 1rem 'Lato', sans-serif; background: var(--crema); }
 input:focus, select:focus { outline: 2px solid var(--oro); border-color: var(--oro); }
-.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fila { display: grid; grid-template-columns: minmax(0,2fr) minmax(0,1fr); gap: 12px; }
 .total { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 18px; padding-top: 16px; border-top: 1px solid var(--crema-2); }
 .total b { font-family: 'Playfair Display', serif; font-size: 1.6rem; }
 .msg { display: none; border-radius: 10px; padding: 12px 14px; font-size: .9rem; margin-top: 14px; }
@@ -120,6 +120,9 @@ input:focus, select:focus { outline: 2px solid var(--oro); border-color: var(--o
 .resumen div { display: flex; justify-content: space-between; gap: 12px; }
 .resumen span:first-child { color: var(--gris); }
 
+.videos-sec { padding-bottom: 0; }
+.videos-sec .sec-title { text-align: center; margin-bottom: 28px; }
+.hero { padding-left: max(6vw, calc((100vw - 1120px) / 2 + 6vw)); padding-right: max(6vw, calc((100vw - 1120px) / 2 + 6vw)); }
 .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 340px)); gap: 24px; justify-content: center; }
 .videos figure { margin: 0; }
 .videos .marco { aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: var(--tinta); }
@@ -130,6 +133,8 @@ footer img { height: 40px; width: auto; }
 footer a { color: var(--oro); text-decoration: none; }
 
 @media (max-width: 560px) {
+  .videos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -6vw; padding: 0 6vw 6px; scroll-padding-inline: 6vw; justify-content: flex-start; }
+  .videos figure { flex: 0 0 68%; scroll-snap-align: start; }
   section { padding: 60px 0; }
   .fila { grid-template-columns: 1fr; }
   .hero { padding: 64px 6vw 72px; }
@@ -151,26 +156,25 @@ footer a { color: var(--oro); text-decoration: none; }
 </header>
 
 <main>
-  <section id="planes">
-    <div class="wrap">
-      <h2 class="sec-title">Elige tu <em>Lectour</em></h2>
-      <p class="sec-sub">Grupos pequeños, guía Lectua y una Catación de Historias en cada ruta. Cada Lectour suma un sello en tu Pasaporte.</p>
-      <div class="aviso" id="aviso-prueba">Versión de prueba: los precios, fechas y cupos son una propuesta y ningún pago es real.</div>
-      <div class="planes" id="lista-planes"></div>
-    </div>
-  </section>
-
-
-  <section id="videos">
+  <section id="videos" class="videos-sec">
     <div class="wrap">
       <h2 class="sec-title">Así se vive un <em>Lectour</em></h2>
-      <p class="sec-sub">Videos de prueba.</p>
       <div class="videos">
         <figure><div class="marco"><iframe src="https://drive.google.com/file/d/1c0iPZXPDGD9IPUXtgV9GOr0He5axTSHa/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Video del tour"></iframe></div><figcaption>El tour</figcaption></figure>
         <figure><div class="marco"><iframe src="https://drive.google.com/file/d/1u0qerURwFwvRtlVe6WEADPzrNa72jmfw/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Video de Andrés"></iframe></div><figcaption>Andrés</figcaption></figure>
       </div>
     </div>
   </section>
+  <section id="planes">
+    <div class="wrap">
+      <h2 class="sec-title">Elige tu <em>Lectour</em></h2>
+      <p class="sec-sub">Grupos pequeños, guía Lectua y una Catación de Historias en cada ruta. Cada Lectour suma un sello en tu Pasaporte.</p>
+      <div class="aviso" id="aviso-prueba">Página en pruebas: todavía no recibimos pagos reales.</div>
+      <div class="planes" id="lista-planes"></div>
+    </div>
+  </section>
+
+
   <section class="ruta" id="ruta">
     <div class="wrap">
       <h2 class="sec-title">La <em>ruta</em></h2>
@@ -196,7 +200,7 @@ footer a { color: var(--oro); text-decoration: none; }
       <form id="form-reserva" onsubmit="pagar(event)">
         <div class="fila">
           <div><label for="f-fecha">Fecha</label><select id="f-fecha" required></select></div>
-          <div><label for="f-personas">Personas</label><select id="f-personas"></select></div>
+          <div><label for="f-personas">Cupos</label><select id="f-personas"></select></div>
         </div>
         <label for="f-nombre">Nombre completo</label>
         <input id="f-nombre" autocomplete="name" required />
@@ -205,8 +209,8 @@ footer a { color: var(--oro); text-decoration: none; }
         <label for="f-cel">Celular</label>
         <input id="f-cel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="3001234567" required />
         <div class="total"><span>Total</span><b id="f-total"></b></div>
-        <button class="btn btn-tinta" style="width:100%" type="submit" id="btn-pagar">Pagar con Wompi</button>
-        <p class="pago-seguro">PSE, Nequi, tarjeta o Bancolombia, en la página segura de Wompi.</p>
+        <button class="btn btn-tinta" style="width:100%" type="submit" id="btn-pagar">Ir a pagar</button>
+        <p class="pago-seguro">Pagas en la página segura de Wompi con PSE, Nequi, tarjeta o Bancolombia.</p>
         <div class="msg" id="f-msg"></div>
       </form>
     </div>
@@ -233,6 +237,7 @@ const $ = id => document.getElementById(id);
 const cop = n => '$' + n.toLocaleString('es-CO') + ' COP';
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fechaLarga = iso => new Date(iso + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const fechaCorta = iso => { const t = new Date(iso + 'T12:00:00').toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 let DATA = null, planActual = null;
 
@@ -254,7 +259,7 @@ function pintarPlanes() {
       <div class="precio">${cop(p.precio)} <small>por persona</small></div>
       <ul>${p.incluye.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
       <div class="acciones">
-        <button class="btn ${p.destacado ? 'btn-oro' : 'btn-tinta'}" onclick="abrir('${p.id}')">Reservar</button>
+        <button class="btn ${p.destacado ? 'btn-oro' : 'btn-tinta'}" onclick="abrir('${p.id}')">Reservar cupo</button>
       </div>
     </article>`).join('');
 }
@@ -272,7 +277,7 @@ function abrir(id) {
   planActual = DATA.planes.find(p => p.id === id);
   $('m-titulo').textContent = planActual.nombre;
   $('m-sub').textContent = planActual.subtitulo + ' · ' + cop(planActual.precio) + ' por persona';
-  $('f-fecha').innerHTML = planActual.fechas.map(f => `<option value="${f}">${fechaLarga(f)}</option>`).join('');
+  $('f-fecha').innerHTML = planActual.fechas.map(f => `<option value="${f}">${fechaCorta(f)}</option>`).join('');
   $('f-personas').innerHTML = [1,2,3,4,5,6].map(n => `<option value="${n}">${n}</option>`).join('');
   $('f-personas').onchange = actualizarTotal;
   actualizarTotal();
@@ -284,7 +289,7 @@ function cerrar() { $('overlay').classList.remove('open'); }
 function mostrarPaso(p) {
   ['form', 'sim', 'resultado'].forEach(x => $('paso-' + x).style.display = x === p ? 'block' : 'none');
 }
-function actualizarTotal() { $('f-total').textContent = cop(planActual.precio * Number($('f-personas').value)); }
+function actualizarTotal() { $('f-total').textContent = cop(planActual.precio * Number($('f-personas').value)); $('btn-pagar').textContent = 'Ir a pagar · ' + $('f-total').textContent; $('btn-pagar').disabled = false; }
 function error(m) { const e = $('f-msg'); e.textContent = m; e.className = 'msg err'; }
 
 function datosForm() {
@@ -301,9 +306,9 @@ function datosForm() {
 async function pagar(ev) {
   ev.preventDefault();
   const d = datosForm();
-  if (d.nombre.length < 3) return error('Escribe tu nombre completo.');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return error('Ese correo no parece válido.');
-  if (!/^3\d{9}$/.test(d.celular)) return error('Escribe un celular colombiano de 10 dígitos.');
+  if (d.nombre.length < 3) return error('Escribe tu nombre y apellido.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return error('Revisa tu correo: le falta algo, por ejemplo la @ o el dominio.');
+  if (!/^3\d{9}$/.test(d.celular)) return error('Escribe tu celular de 10 dígitos, sin espacios. Por ejemplo: 3001234567.');
 
   if (MODO_PRUEBA) return simular(d);
 
@@ -326,7 +331,7 @@ async function pagar(ev) {
     location.href = 'https://checkout.wompi.co/p/?' + q.toString();
   } catch (e) {
     error(e.message);
-    $('btn-pagar').disabled = false; $('btn-pagar').textContent = 'Pagar con Wompi';
+    $('btn-pagar').disabled = false; $('btn-pagar').textContent = 'Ir a pagar · ' + $('f-total').textContent;
   }
 }
 
@@ -336,13 +341,13 @@ function simular(d) {
   const ref = 'LT-PRUEBA-' + Date.now().toString(36).toUpperCase();
   $('paso-sim').innerHTML = `
     <h3>Pago simulado</h3>
-    <p class="m-sub">Así se vería el paso a Wompi. En la versión real, aquí se abre el checkout de Wompi.</p>
+    <p class="m-sub">Esta página está en pruebas. En la versión real, aquí se abre Wompi para pagar.</p>
     <div class="sim">
       <h4>Wompi · ${cop(total)}</h4>
-      <p>Referencia ${ref}. Elige el resultado que quieres probar:</p>
+      <p>Referencia ${ref}. Elige cómo termina el pago:</p>
       <div class="botones">
-        <button class="btn btn-tinta" id="sim-ok">Aprobar</button>
-        <button class="btn btn-linea" id="sim-no">Rechazar</button>
+        <button class="btn btn-tinta" id="sim-ok">Pago aprobado</button>
+        <button class="btn btn-linea" id="sim-no">Pago rechazado</button>
       </div>
     </div>`;
   mostrarPaso('sim');
@@ -356,7 +361,7 @@ function resultado(aprobado, r) {
     <div class="resultado ok">
       <div class="icono">✓</div>
       <h3>¡Tu cupo está reservado!</h3>
-      <p class="m-sub">Te enviaremos los detalles del punto de encuentro a ${esc(r.email || 'tu correo')}.</p>
+      <p class="m-sub">El equipo Lectua te escribirá a ${esc(r.email || 'tu correo')} con el punto de encuentro. Guarda tu referencia.</p>
       <div class="resumen">
         <div><span>Lectour</span><span>${esc(plan.nombre)}</span></div>
         ${r.fecha ? `<div><span>Fecha</span><span>${fechaLarga(r.fecha)}</span></div>` : ''}
@@ -364,12 +369,12 @@ function resultado(aprobado, r) {
         ${r.total ? `<div><span>Total</span><span>${cop(r.total)}</span></div>` : ''}
         <div><span>Referencia</span><span>${esc(r.ref)}</span></div>
       </div>
-      <button class="btn btn-tinta" style="width:100%" onclick="cerrar()">Listo</button>
+      <button class="btn btn-tinta" style="width:100%" onclick="cerrar()">Entendido</button>
     </div>` : `
     <div class="resultado no">
       <div class="icono">!</div>
-      <h3>El pago no se completó</h3>
-      <p class="m-sub">No se hizo ningún cobro y tu cupo no quedó reservado. Puedes intentarlo de nuevo.</p>
+      <h3>Tu pago no fue aprobado</h3>
+      <p class="m-sub">No te cobramos nada y tu cupo sigue libre. Intenta con otro medio de pago o revisa con tu banco.</p>
       <button class="btn btn-tinta" style="width:100%" onclick="abrir('${plan.id}')">Intentar de nuevo</button>
     </div>`;
   mostrarPaso('resultado');
