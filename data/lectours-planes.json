@@ -1,0 +1,77 @@
+{
+  "_nota": "Catálogo de prueba. Precios, fechas y cupos son una PROPUESTA para validar; el servidor cobra siempre el precio de este archivo, nunca el que envía el navegador.",
+  "moneda": "COP",
+  "planes": [
+    {
+      "id": "gabo-candelaria",
+      "nombre": "Gabo en La Candelaria",
+      "subtitulo": "Bogotá · medio día a pie",
+      "ciudad": "Bogotá",
+      "duracion": "4 horas",
+      "precio": 120000,
+      "cupo": 15,
+      "fechas": ["2027-01-16", "2027-01-23", "2027-01-30"],
+      "incluye": [
+        "Guía Lectua durante todo el recorrido",
+        "Catación de Historias con «La tercera resignación», su primer cuento publicado",
+        "Café de especialidad en la ruta",
+        "Sello del Lectour en tu Pasaporte Lectua"
+      ],
+      "paradas": [
+        { "lugar": "Centro Cultural Gabriel García Márquez", "detalle": "Calle 11 #5-60. Punto de encuentro." },
+        { "lugar": "Avenida Jiménez con carrera Séptima", "detalle": "Aquí estaba el café El Molino, donde Gabo vio publicado su primer texto en El Espectador (1947)." },
+        { "lugar": "Calle Florián, hoy carrera Octava", "detalle": "La pensión de estudiantes costeños donde vivió mientras estudiaba Derecho en la Universidad Nacional (1947–1948)." },
+        { "lugar": "Carrera Séptima y Plaza de Bolívar", "detalle": "El 9 de abril de 1948: el asesinato de Gaitán, el Bogotazo y el cierre de la universidad que lo devolvió a la Costa." },
+        { "lugar": "Antigua sede de El Espectador", "detalle": "Avenida Jiménez #4-49. Volvió en 1954 como reportero y crítico de cine." },
+        { "lugar": "Parque de los Periodistas", "detalle": "Lleva su nombre desde 2014. Cierre con conversación." }
+      ]
+    },
+    {
+      "id": "gabo-zipaquira",
+      "nombre": "Gabo en Zipaquirá",
+      "subtitulo": "Salida desde Bogotá",
+      "ciudad": "Zipaquirá",
+      "duracion": "Día completo",
+      "precio": 220000,
+      "cupo": 15,
+      "fechas": ["2027-01-17", "2027-01-24", "2027-01-31"],
+      "incluye": [
+        "Transporte Bogotá – Zipaquirá – Bogotá",
+        "Guía Lectua durante todo el día",
+        "Catación de Historias en el antiguo Liceo",
+        "Refrigerio",
+        "Sello del Lectour en tu Pasaporte Lectua"
+      ],
+      "paradas": [
+        { "lugar": "Estación del tren", "detalle": "Gabo llegó en tren el 8 de marzo de 1943, con 16 años, para estudiar becado." },
+        { "lugar": "Centro Cultural Zipaquirá (antiguo Liceo Nacional de Varones)", "detalle": "Internado donde hizo el bachillerato (1943–1946) y escribió en la Gaceta Literaria." },
+        { "lugar": "Club Social", "detalle": "Calle 4 #7-33. Desde su balcón dio un discurso el 8 de mayo de 1945, por el fin de la Segunda Guerra Mundial." },
+        { "lugar": "Casa Museo Quevedo Zornoza", "detalle": "Calle 3 #7-69. Guarda el himno del Liceo, con letra de Gabo." },
+        { "lugar": "Plaza de los Comuneros", "detalle": "Las retretas de los domingos a las que asistía." },
+        { "lugar": "Parque Villaveces", "detalle": "Entrada a las minas de sal, construido en sus años de estudiante." }
+      ]
+    },
+    {
+      "id": "vivir-para-contarla",
+      "nombre": "Vivir para contarla",
+      "subtitulo": "Ruta completa · 2 días",
+      "ciudad": "Bogotá y Zipaquirá",
+      "duracion": "Sábado y domingo",
+      "precio": 310000,
+      "cupo": 12,
+      "fechas": ["2027-01-23"],
+      "destacado": true,
+      "incluye": [
+        "Los dos Lectours: La Candelaria y Zipaquirá",
+        "Transporte Bogotá – Zipaquirá – Bogotá",
+        "Pasaporte Lectua físico con los dos sellos",
+        "Mapa de lectura de Gabo, basado en el Ficciograma",
+        "Café de especialidad y refrigerio"
+      ],
+      "paradas": [
+        { "lugar": "Día 1 · Bogotá", "detalle": "El estudiante de Derecho, la pensión, El Molino y el 9 de abril." },
+        { "lugar": "Día 2 · Zipaquirá", "detalle": "El internado, el teatro, el discurso del balcón y el himno del Liceo." }
+      ]
+    }
+  ]
+}
