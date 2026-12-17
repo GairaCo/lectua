@@ -33,7 +33,8 @@
         },
         {
           "lugar": "La esquina de la Jiménez con Séptima (Salto temporal a 1948)",
-          "detalle": "Descendemos por el antiguo cauce del río San Francisco hasta el epicentro de la historia. Aquí hacemos nuestro segundo gran salto en el tiempo al 9 de abril de 1948: en esta esquina cayó asesinado Jorge Eliécer Gaitán, desatando el Bogotazo, la hecatombe que incendió la ciudad, cerró la universidad y obligó a Gabo a volver al Caribe. En este mismo cruce quedaba el mítico café El Molino, donde meses antes (en 1947) el joven escritor había visto su primer cuento publicado en El Espectador."
+          "detalle": "Descendemos por el antiguo cauce del río San Francisco hasta el epicentro de la historia. Aquí hacemos nuestro segundo gran salto en el tiempo al 9 de abril de 1948: en esta esquina cayó asesinado Jorge Eliécer Gaitán, desatando el Bogotazo, la hecatombe que incendió la ciudad, cerró la universidad y obligó a Gabo a volver al Caribe. En este mismo cruce quedaba el mítico café El Molino, donde meses antes (en 1947) el joven escritor había visto su primer cuento publicado en El Espectador.",
+          "foto": "assets/lectours/gabo/edificio-el-tiempo.webp"
         },
         {
           "lugar": "La Calle Florián y la Librería Merlín (Carrera Octava)",
@@ -41,15 +42,18 @@
         },
         {
           "lugar": "La pensión de la Octava con Décima y el Mural de Gabo",
-          "detalle": "Llegamos a la esquina de la carrera Octava con calle Décima, donde quedaba la pensión de estudiantes costeños en la que vivió mientras estudiaba Derecho sin muchas ganas. Desde allí contemplamos el gran mural dedicado al escritor."
+          "detalle": "Llegamos a la esquina de la carrera Octava con calle Décima, donde quedaba la pensión de estudiantes costeños en la que vivió mientras estudiaba Derecho sin muchas ganas. Desde allí contemplamos el gran mural dedicado al escritor.",
+          "foto": "assets/lectours/gabo/mural-gabo-aereo.webp"
         },
         {
           "lugar": "El Pasaje Hernández",
-          "detalle": "Nos devolvemos para atravesar el primer centro comercial de Bogotá, una joya arquitectónica republicana que conserva intacta la atmósfera de principios del siglo XX."
+          "detalle": "Nos devolvemos para atravesar el primer centro comercial de Bogotá, una joya arquitectónica republicana que conserva intacta la atmósfera de principios del siglo XX.",
+          "foto": "assets/lectours/gabo/pasaje-hernandez.webp"
         },
         {
           "lugar": "El Instituto Caro y Cuervo y \"El Fantasma de la Gramática\"",
-          "detalle": "Subimos por la calle Décima pasando por la calle y la plaza de los Periodistas hasta el Instituto Caro y Cuervo. Allí conocerás la historia de la estatua de Miguel Antonio Caro —que originalmente miraba hacia la pensión donde vivía Gabo— y cómo ese \"vigilante de la gramática\" parecía perseguirlo como escritor."
+          "detalle": "Subimos por la calle Décima pasando por la calle y la plaza de los Periodistas hasta el Instituto Caro y Cuervo. Allí conocerás la historia de la estatua de Miguel Antonio Caro —que originalmente miraba hacia la pensión donde vivía Gabo— y cómo ese \"vigilante de la gramática\" parecía perseguirlo como escritor.",
+          "foto": "assets/lectours/gabo/academia-estatua-caro.webp"
         },
         {
           "lugar": "La antigua sede de El Espectador",
@@ -57,7 +61,8 @@
         },
         {
           "lugar": "Café San Moritz",
-          "detalle": "Hacemos una pausa en el tiempo para entrar a uno de los cafés tradicionales más emblemáticos del centro, respirar la atmósfera de los años 40, comer algo típico y tomar café."
+          "detalle": "Hacemos una pausa en el tiempo para entrar a uno de los cafés tradicionales más emblemáticos del centro, respirar la atmósfera de los años 40, comer algo típico y tomar café.",
+          "foto": "assets/lectours/gabo/cafe-san-moritz.webp"
         },
         {
           "lugar": "Eje Ambiental y Plaza de Santander",
@@ -65,7 +70,8 @@
         },
         {
           "lugar": "Museo del Oro: El reto del Pescadito de Oro",
-          "detalle": "Cerramos el recorrido dentro del museo con una misión: buscar entre sus vitrinas el mítico pescadito de oro precolombino, la pieza exacta que inspiró las joyas que fabricaba el coronel Aureliano Buendía en su taller de Macondo."
+          "detalle": "Cerramos el recorrido dentro del museo con una misión: buscar entre sus vitrinas el mítico pescadito de oro precolombino, la pieza exacta que inspiró las joyas que fabricaba el coronel Aureliano Buendía en su taller de Macondo.",
+          "foto": "assets/lectours/gabo/pieza-museo-del-oro.webp"
         }
       ],
       "modalidad": "Recorrido peatonal por el centro histórico (hasta 15 personas).",

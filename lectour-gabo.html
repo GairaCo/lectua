@@ -41,6 +41,8 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 .galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .galeria figure { aspect-ratio: 9 / 16; border-radius: 16px; overflow: hidden; background: var(--tinta); }
 .galeria iframe { width: 100%; height: 100%; border: 0; display: block; }
+.fotos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.fotos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; background: var(--suave); }
 .bloque { padding: 32px 0; border-bottom: 1px solid var(--linea); }
 .bloque:last-child { border-bottom: 0; }
 .bloque p + p { margin-top: 12px; }
@@ -67,6 +69,12 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
       <div class="galeria">
         <figure><iframe src="https://drive.google.com/file/d/1c0iPZXPDGD9IPUXtgV9GOr0He5axTSHa/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Video del recorrido"></iframe></figure>
         <figure><iframe src="https://drive.google.com/file/d/1u0qerURwFwvRtlVe6WEADPzrNa72jmfw/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Video de Andrés"></iframe></figure>
+      </div>
+      <div class="fotos">
+        <img src="assets/lectours/gabo/grupo-mural.webp" alt="Grupo frente al mural de Gabo en el centro de Bogotá" loading="lazy" />
+        <img src="assets/lectours/gabo/grupo-pasaje.webp" alt="Grupo caminando por un pasaje del centro" loading="lazy" />
+        <img src="assets/lectours/gabo/grupo-academia.webp" alt="Grupo frente a la estatua de Miguel Antonio Caro" loading="lazy" />
+        <img src="assets/lectours/gabo/grupo-museo-del-oro.webp" alt="Buscando el pescadito de oro en el Museo del Oro" loading="lazy" />
       </div>
 
       <section class="bloque">
@@ -112,7 +120,8 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 .tab { border: 1px solid var(--linea); background: var(--blanco); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-weight: 700; font-size: .93rem; min-height: 44px; }
 .tab[aria-selected="true"] { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
 .itinerario { list-style: none; display: grid; gap: 22px; }
-.itinerario li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; }
+.itinerario li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 14px; }
+.itinerario .mini { width: 88px; height: 88px; object-fit: cover; border-radius: 12px; display: block; }
 .itinerario .num { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--tinta); display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
 .itinerario p { color: var(--gris); font-size: .95rem; margin-top: 2px; }
 .encuentro { display: grid; gap: 14px; }
@@ -185,6 +194,9 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 @media (max-width: 560px) {
   .galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 0 24px; scroll-padding-inline: 24px; gap: 10px; }
   .galeria figure { flex: 0 0 72%; scroll-snap-align: start; }
+  .fotos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 10px -24px 0; padding: 0 24px; scroll-padding-inline: 24px; }
+  .fotos img { flex: 0 0 44%; scroll-snap-align: start; }
+  .itinerario .mini { width: 64px; height: 64px; }
   .hechos { grid-template-columns: minmax(0, 1fr); }
   .ruta { grid-template-columns: minmax(0, 1fr); }
   .ruta .precio { text-align: left; }
@@ -327,7 +339,7 @@ function pintarTabs() {
 function mostrarItinerario(id) {
   const p = DATA.planes.find(x => x.id === id);
   $('tabs').querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.id === id));
-  $('itinerario').innerHTML = p.paradas.map((s, i) => `<li><span class="num">${i + 1}</span><div><h3>${esc(s.lugar)}</h3><p>${esc(s.detalle)}</p></div></li>`).join('');
+  $('itinerario').innerHTML = p.paradas.map((s, i) => `<li><span class="num">${i + 1}</span><div><h3>${esc(s.lugar)}</h3><p>${esc(s.detalle)}</p></div>${s.foto ? `<img class="mini" src="${esc(s.foto)}" alt="${esc(s.lugar)}" loading="lazy" />` : ''}</li>`).join('');
 }
 
 function elegir(id, abrirHoja) {
