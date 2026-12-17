@@ -132,6 +132,27 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 .encuentro { display: grid; gap: 14px; }
 .encuentro div { display: flex; gap: 14px; }
 .encuentro span { color: var(--gris); font-size: .95rem; display: block; }
+fieldset { border: 0; margin: 0 0 18px; }
+legend { font-weight: 700; margin-bottom: 8px; }
+.opina .op { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--linea); border-radius: 999px; padding: 8px 14px; margin: 0 6px 8px 0; cursor: pointer; min-height: 44px; font-size: .95rem; }
+.opina .op:has(input:checked) { border-color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta); }
+.opina .op input { accent-color: var(--tinta); }
+.escala { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.escala label { position: relative; }
+.escala input { position: absolute; opacity: 0; inset: 0; }
+.escala span { display: grid; place-items: center; height: 44px; border: 1px solid var(--linea); border-radius: 12px; font-weight: 700; cursor: pointer; }
+.escala input:checked + span { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
+.escala input:focus-visible + span { outline: 2px solid var(--oro); outline-offset: 2px; }
+.escala-txt { display: flex; justify-content: space-between; color: var(--gris); font-size: .82rem; margin-top: 6px; }
+.opina .lbl-txt { display: block; font-weight: 700; margin: 6px 0 8px; }
+.opina textarea, .opina input:not([type=radio]):not([type=checkbox]) { width: 100%; padding: 12px 14px; border: 1px solid #cfc7b3; border-radius: 12px; font: 16px 'Lato', sans-serif; }
+.opina .opcional { color: var(--gris); font-size: .92rem; margin: 18px 0 4px; }
+.dos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; color: var(--gris); margin-top: 12px; }
+.check input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--tinta); }
+.opina .btn { width: auto; padding: 14px 28px; }
+.gracias { background: #e3f0e4; color: var(--ok); border-radius: 12px; padding: 16px 18px; }
+@media (max-width: 560px) { .dos { grid-template-columns: minmax(0, 1fr); } .opina .btn { width: 100%; } }
 .aviso { background: var(--suave); border-radius: 12px; padding: 14px 16px; font-size: .92rem; color: var(--gris); margin-top: 16px; }
 </style>
 
@@ -149,7 +170,57 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
           <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>La Candelaria</b><span>Centro Cultural Gabriel García Márquez, calle 11 #5-60, Bogotá.</span></p></div>
           <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>Zipaquirá</b><span>Salimos desde Bogotá. Te confirmamos el punto de salida cuando reserves.</span></p></div>
         </div>
-        <p class="aviso">Página en pruebas: todavía no recibimos pagos reales.</p>
+        <p class="aviso">Estamos abriendo las primeras fechas. Aparta tu cupo sin pagar: te escribimos para confirmar la fecha y el pago.</p>
+      </section>
+
+      <section class="bloque" id="opina">
+        <h2>¿Qué te pareció?</h2>
+        <p>Estamos armando estas rutas y tu opinión nos ayuda a hacerlas mejor. Son 6 preguntas y toma un minuto.</p>
+        <form id="form-opina" class="opina" novalidate>
+          <fieldset><legend>¿Qué ruta te llama más?</legend>
+            <label class="op"><input type="radio" name="ruta" value="Bogotá" /> Bogotá</label>
+            <label class="op"><input type="radio" name="ruta" value="Zipaquirá" /> Zipaquirá</label>
+            <label class="op"><input type="radio" name="ruta" value="Bogotá + Zipaquirá" /> Bogotá + Zipaquirá</label>
+            <label class="op"><input type="radio" name="ruta" value="Ninguna" /> Ninguna por ahora</label>
+          </fieldset>
+          <fieldset><legend>¿Qué tan probable es que reserves?</legend>
+            <div class="escala">
+              <label><input type="radio" name="probabilidad" value="1" /><span>1</span></label>
+              <label><input type="radio" name="probabilidad" value="2" /><span>2</span></label>
+              <label><input type="radio" name="probabilidad" value="3" /><span>3</span></label>
+              <label><input type="radio" name="probabilidad" value="4" /><span>4</span></label>
+              <label><input type="radio" name="probabilidad" value="5" /><span>5</span></label>
+            </div>
+            <div class="escala-txt"><span>Nada probable</span><span>Muy probable</span></div>
+          </fieldset>
+          <fieldset><legend>El precio te parece…</legend>
+            <label class="op"><input type="radio" name="precio" value="Barato" /> Barato</label>
+            <label class="op"><input type="radio" name="precio" value="Justo" /> Justo</label>
+            <label class="op"><input type="radio" name="precio" value="Caro" /> Caro</label>
+          </fieldset>
+          <fieldset><legend>¿Con quién irías?</legend>
+            <label class="op"><input type="radio" name="acompanantes" value="Solo/a" /> Solo o sola</label>
+            <label class="op"><input type="radio" name="acompanantes" value="En pareja" /> En pareja</label>
+            <label class="op"><input type="radio" name="acompanantes" value="Con amigos o familia" /> Con amigos o familia</label>
+            <label class="op"><input type="radio" name="acompanantes" value="Con un colegio o empresa" /> Con un colegio o empresa</label>
+          </fieldset>
+          <fieldset><legend>¿Cuándo te queda mejor?</legend>
+            <label class="op"><input type="radio" name="cuando" value="Sábado" /> Sábado</label>
+            <label class="op"><input type="radio" name="cuando" value="Domingo" /> Domingo</label>
+            <label class="op"><input type="radio" name="cuando" value="Entre semana" /> Entre semana</label>
+          </fieldset>
+          <label class="lbl-txt" for="o-comentario">¿Qué le cambiarías o le agregarías?</label>
+          <textarea id="o-comentario" rows="3" maxlength="2000" placeholder="Escribe lo que quieras"></textarea>
+          <p class="opcional">Si quieres que te avisemos cuando abramos fechas, déjanos tus datos (opcional):</p>
+          <div class="dos">
+            <div><label class="lbl-txt" for="o-nombre">Nombre</label><input id="o-nombre" autocomplete="name" /></div>
+            <div><label class="lbl-txt" for="o-cel">Celular o correo</label><input id="o-cel" autocomplete="email" /></div>
+          </div>
+          <label class="check"><input type="checkbox" id="o-acepto" /> Autorizo a Lectua a usar mis datos para contactarme sobre los Lectours.</label>
+          <button class="btn btn-tinta" type="submit" id="o-enviar" style="margin-top:16px">Enviar mi opinión</button>
+          <div class="msg" id="o-msg"></div>
+        </form>
+        <div id="o-gracias" class="gracias" hidden><b>¡Gracias!</b> Tu opinión ya nos llegó.</div>
       </section>
     </div>
 
@@ -220,7 +291,7 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
         </div></div>
       </div>
       <div class="total"><span>Total</span><span id="r-total"></span></div>
-      <button class="btn btn-oro" style="margin-top:16px" onclick="abrirDatos()">Reservar</button>
+      <button class="btn btn-oro" style="margin-top:16px" onclick="abrirDatos()">Apartar mi cupo</button>
       <p class="nota">Todavía no se te cobrará nada.</p>
     </aside>
   </div>
@@ -272,7 +343,7 @@ footer a { color: var(--tinta); }
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-titulo">
     <button class="cerrar" onclick="cerrar()" aria-label="Cerrar">&times;</button>
     <div id="paso-form">
-      <h3 id="m-titulo">Confirma tu reserva</h3>
+      <h3 id="m-titulo">Aparta tu cupo</h3>
       <div class="resumen" id="m-resumen"></div>
       <form onsubmit="pagar(event)" novalidate>
         <label for="f-nombre">Nombre y apellido</label>
@@ -281,8 +352,9 @@ footer a { color: var(--tinta); }
         <input id="f-email" type="email" autocomplete="email" />
         <label for="f-cel">Celular</label>
         <input id="f-cel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="3001234567" />
-        <button class="btn btn-tinta" style="margin-top:18px" type="submit" id="btn-pagar">Ir a pagar</button>
-        <p class="nota">Pagas en la página segura de Wompi con PSE, Nequi, tarjeta o Bancolombia.</p>
+        <label class="check" id="f-acepto-fila"><input type="checkbox" id="f-acepto" /> Autorizo a Lectua a usar mis datos para contactarme sobre esta reserva.</label>
+        <button class="btn btn-tinta" style="margin-top:18px" type="submit" id="btn-pagar">Apartar mi cupo</button>
+        <p class="nota" id="f-nota">No pagas nada ahora. Te escribimos para confirmar la fecha y el pago.</p>
         <div class="msg" id="f-msg"></div>
       </form>
     </div>
@@ -291,6 +363,7 @@ footer a { color: var(--tinta); }
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 {
 /* ── CONFIGURACIÓN ──
@@ -298,7 +371,17 @@ footer a { color: var(--tinta); }
    simula el pago y no llama a ningún servidor. Para cobrar de verdad,
    pon aquí la llave pública (pub_test_… en pruebas, pub_prod_… en producción)
    y configura las variables de /api en Vercel (ver docs/lectours-wompi.md). */
-const CONFIG = { WOMPI_PUBLIC_KEY: '', FIRMA_ENDPOINT: '/api/wompi-firma' };
+const CONFIG = { WOMPI_PUBLIC_KEY: '', FIRMA_ENDPOINT: '/api/wompi-firma',
+  /* PREVALIDACION: true = se aparta el cupo sin pagar y se guarda en Supabase (tabla lectour_prevalidacion). */
+  PREVALIDACION: true,
+  SUPABASE_URL: 'https://ixplmujkrcothlzufjps.supabase.co', SUPABASE_KEY: 'sb_publishable_13MoNCdmVfsUGB1zVy02sw_-vfOFr9n' };
+let SB = null;
+try { SB = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY); } catch (e) { SB = null; }
+async function guardar(fila) {
+  if (!SB) throw new Error('sin conexión');
+  const { error } = await SB.from('lectour_prevalidacion').insert(fila);
+  if (error) throw error;
+}
 const MODO_PRUEBA = !CONFIG.WOMPI_PUBLIC_KEY;
 const WOMPI_API = CONFIG.WOMPI_PUBLIC_KEY.startsWith('pub_prod_') ? 'https://production.wompi.co/v1' : 'https://sandbox.wompi.co/v1';
 const MAX_PERSONAS = 6;
@@ -383,8 +466,10 @@ function resumenHTML(r) {
 function abrirDatos() {
   hoja(false);
   $('m-resumen').innerHTML = resumenHTML(sel);
-  $('btn-pagar').textContent = 'Ir a pagar · ' + cop(sel.plan.precio * sel.personas);
+  $('btn-pagar').textContent = CONFIG.PREVALIDACION ? 'Apartar mi cupo' : 'Ir a pagar · ' + cop(sel.plan.precio * sel.personas);
   $('btn-pagar').disabled = false;
+  $('f-acepto-fila').hidden = !CONFIG.PREVALIDACION;
+  $('f-nota').textContent = CONFIG.PREVALIDACION ? 'No pagas nada ahora. Te escribimos para confirmar la fecha y el pago.' : 'Pagas en la página segura de Wompi con PSE, Nequi, tarjeta o Bancolombia.';
   $('f-msg').className = 'msg';
   paso('form');
   $('overlay').classList.add('open');
@@ -400,6 +485,17 @@ async function pagar(ev) {
   if (d.nombre.length < 3) return error('Escribe tu nombre y apellido.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return error('Revisa tu correo: le falta algo, por ejemplo la @ o el dominio.');
   if (!/^3\d{9}$/.test(d.celular)) return error('Escribe tu celular de 10 dígitos, sin espacios. Por ejemplo: 3001234567.');
+  if (CONFIG.PREVALIDACION) {
+    if (!$('f-acepto').checked) return error('Para apartar tu cupo, marca la autorización de datos.');
+    const b = $('btn-pagar'); b.disabled = true; b.textContent = 'Enviando…';
+    try {
+      await guardar({ tipo: 'pre-reserva', ruta: sel.plan.nombre, fecha: d.fecha, personas: d.personas, nombre: d.nombre, email: d.email, celular: d.celular, acepta_datos: true });
+      return resultado(true, { plan: sel.plan, fecha: d.fecha, personas: d.personas, email: d.email, ref: null, prevalidacion: true });
+    } catch (e) {
+      error('No pudimos guardar tu reserva. Intenta de nuevo en un momento.');
+      b.disabled = false; b.textContent = 'Apartar mi cupo'; return;
+    }
+  }
   if (MODO_PRUEBA) return simular(d);
   const b = $('btn-pagar'); b.disabled = true; b.textContent = 'Preparando tu pago…';
   try {
@@ -427,9 +523,10 @@ function simular(d) {
 
 function resultado(ok, r) {
   $('paso-resultado').innerHTML = ok ? `<div class="resultado ok"><div class="icono">✓</div>
-      <h3>¡Listo, tienes tu cupo!</h3>
-      <p class="sub">Te escribiremos a ${esc(r.email || 'tu correo')} con el punto de encuentro.</p>
-      <div class="resumen">${r.fecha ? resumenHTML(r) : ''}<div><span>Referencia</span><span>${esc(r.ref)}</span></div></div>
+      <h3>${r.prevalidacion ? '¡Tu cupo quedó apartado!' : '¡Listo, tienes tu cupo!'}</h3>
+      <p class="sub">${r.prevalidacion ? 'Te escribiremos al celular o a ' + esc(r.email || 'tu correo') + ' para confirmar la fecha y el pago.' : 'Te escribiremos a ' + esc(r.email || 'tu correo') + ' con el punto de encuentro.'}</p>
+      <div class="resumen">${r.fecha ? resumenHTML(r) : ''}${r.ref ? `<div><span>Referencia</span><span>${esc(r.ref)}</span></div>` : ''}</div>
+      ${r.prevalidacion ? '<p class="sub">¿Nos regalas un minuto? Cuéntanos qué te pareció en <a href="#opina" id="res-opina">el formulario de opinión</a>.</p>' : ''}
       <button class="btn btn-tinta" id="res-ok">Entendido</button></div>`
     : `<div class="resultado no"><div class="icono">!</div>
       <h3>Tu pago no fue aprobado</h3>
@@ -438,6 +535,7 @@ function resultado(ok, r) {
   paso('resultado');
   $('overlay').classList.add('open');
   if ($('res-ok')) $('res-ok').onclick = cerrar;
+  if ($('res-opina')) $('res-opina').onclick = () => cerrar();
   if ($('res-no')) $('res-no').onclick = abrirDatos;
 }
 
@@ -451,6 +549,24 @@ async function revisarRetornoWompi() {
   } catch (e) { /* el webhook registra el pago igual */ }
   history.replaceState(null, '', location.pathname);
 }
+
+$('form-opina').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const f = ev.target, val = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || null;
+  const fila = { tipo: 'opinion', ruta: val('ruta'), probabilidad: val('probabilidad') ? Number(val('probabilidad')) : null, precio: val('precio'),
+    acompanantes: val('acompanantes'), cuando: val('cuando'), comentario: $('o-comentario').value.trim() || null };
+  const nombre = $('o-nombre').value.trim(), contacto = $('o-cel').value.trim();
+  const msg = m => { $('o-msg').textContent = m; $('o-msg').className = 'msg err'; };
+  if (!fila.ruta && !fila.probabilidad && !fila.comentario) return msg('Responde al menos una pregunta para poder enviar.');
+  if ((nombre || contacto) && !$('o-acepto').checked) return msg('Para guardar tus datos de contacto, marca la autorización.');
+  if (nombre || contacto) {
+    fila.nombre = nombre || null; fila.acepta_datos = true;
+    if (contacto.includes('@')) fila.email = contacto.toLowerCase(); else fila.celular = contacto.replace(/\D/g, '') || null;
+  }
+  const b = $('o-enviar'); b.disabled = true; b.textContent = 'Enviando…';
+  try { await guardar(fila); f.hidden = true; $('o-gracias').hidden = false; }
+  catch (e) { msg('No pudimos enviar tu opinión. Intenta de nuevo en un momento.'); b.disabled = false; b.textContent = 'Enviar mi opinión'; }
+});
 
 Object.assign(window, { hoja, cambiar, abrirDatos, cerrar, pagar });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrar(); hoja(false); } });
