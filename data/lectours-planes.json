@@ -76,7 +76,9 @@
       ],
       "modalidad": "Recorrido peatonal por el centro histórico (hasta 15 personas).",
       "descripcion": "Una expedición urbana por la Bogotá que marcó a García Márquez. Viaja en el tiempo a 1948 y 1985, entra a un café tradicional de los años 40, descubre al \"fantasma de la gramática\" que vigilaba su pensión y cierra con la misión de encontrar el mítico pescadito de oro en el Museo del Oro.",
-      "boton": "Reservar Ruta Bogotá"
+      "boton": "Reservar Ruta Bogotá",
+      "pestana": "Bogotá",
+      "ancla": "bogota"
     },
     {
       "id": "gabo-zipaquira",
@@ -125,7 +127,9 @@
           "detalle": "La entrada a las minas de sal, construida en sus años de estudiante.",
           "foto": "assets/lectours/gabo/zipa-catedral-de-sal.webp"
         }
-      ]
+      ],
+      "pestana": "Zipaquirá",
+      "ancla": "zipaquira"
     },
     {
       "id": "vivir-para-contarla",
@@ -154,6 +158,18 @@
         {
           "lugar": "Domingo · Zipaquirá",
           "detalle": "El internado, el discurso del balcón y el himno del Liceo."
+        }
+      ],
+      "pestana": "Bogotá + Zipaquirá",
+      "ancla": "bogota-zipaquira",
+      "combina": [
+        {
+          "dia": "Sábado · Bogotá",
+          "plan": "gabo-candelaria"
+        },
+        {
+          "dia": "Domingo · Zipaquirá",
+          "plan": "gabo-zipaquira"
         }
       ]
     }

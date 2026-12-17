@@ -120,6 +120,9 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 .tab { border: 1px solid var(--linea); background: var(--blanco); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-weight: 700; font-size: .93rem; min-height: 44px; }
 .tab[aria-selected="true"] { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
 .itinerario { list-style: none; display: grid; gap: 22px; }
+.sub-h { margin-top: 32px; }
+.itinerario .dia { display: block; font-weight: 900; font-size: 1.05rem; padding-top: 6px; border-top: 1px solid var(--linea); padding-top: 18px; }
+.itinerario .dia:first-child { border-top: 0; padding-top: 0; }
 .itinerario li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 14px; }
 .itinerario .mini { width: 88px; height: 88px; object-fit: cover; border-radius: 12px; display: block; }
 .itinerario .num { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--tinta); display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
@@ -132,12 +135,9 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 
       <section class="bloque" id="rutas">
         <h2>Elige tu ruta</h2>
-        <div class="rutas" id="lista-rutas"></div>
-      </section>
-
-      <section class="bloque">
-        <h2>El recorrido</h2>
-        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="tabs" role="tablist" id="tabs" aria-label="Rutas"></div>
+        <div class="rutas" id="lista-rutas" role="tabpanel"></div>
+        <h2 class="sub-h">El recorrido</h2>
         <ol class="itinerario" id="itinerario"></ol>
       </section>
 
@@ -200,6 +200,8 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
   .hechos { grid-template-columns: minmax(0, 1fr); }
   .ruta { grid-template-columns: minmax(0, 1fr); }
   .ruta .precio { text-align: left; }
+  .tabs { gap: 6px; }
+  .tab { padding: 8px 12px; font-size: .86rem; }
 }
 </style>
 
@@ -312,41 +314,41 @@ async function cargar() {
   if (!MODO_PRUEBA) document.querySelectorAll('.aviso').forEach(e => e.remove());
   const desde = cop(Math.min(...DATA.planes.map(p => p.precio)));
   $('b-precio').textContent = 'Desde ' + desde;
-  pintarRutas();
   pintarTabs();
-  elegir(DATA.planes[0].id, false);
+  const porAncla = DATA.planes.find(p => p.ancla && '#' + p.ancla === location.hash);
+  elegir((porAncla || DATA.planes[0]).id, false);
+  if (porAncla) $('rutas').scrollIntoView();
   revisarRetornoWompi();
 }
 
-function pintarRutas() {
-  $('lista-rutas').innerHTML = DATA.planes.map(p => `
-    <article class="ruta" data-id="${p.id}">
-      <div><h3>${esc(p.nombre)}${p.destacado ? '<span class="etiqueta">Fin de semana</span>' : ''}</h3>
+function pintarTabs() {
+  $('tabs').innerHTML = DATA.planes.map(p => `<button class="tab" role="tab" aria-selected="false" data-id="${p.id}">${esc(p.pestana || p.ciudad)}</button>`).join('');
+  $('tabs').querySelectorAll('.tab').forEach(t => t.onclick = () => elegir(t.dataset.id, false, true));
+}
+
+function pintarRuta(p) {
+  $('tabs').querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.id === p.id));
+  $('lista-rutas').innerHTML = `
+    <article class="ruta activa" data-id="${p.id}">
+      <div><h3>${esc(p.nombre)}</h3>
         <div class="sub">${esc(p.subtitulo)} · ${esc(p.duracion)}</div>${p.modalidad ? `<div class="sub">${esc(p.modalidad)}</div>` : ''}${p.descripcion ? `<p class="desc">${esc(p.descripcion)}</p>` : ''}</div>
       <div class="precio"><b>${cop(p.precio)}</b><span>por persona</span></div>
       <ul>${p.incluye.map(i => `<li>${check}<span>${esc(i)}</span></li>`).join('')}</ul>
       <button class="elegir" data-id="${p.id}">${esc(p.boton || 'Ver fechas de esta ruta')}</button>
-    </article>`).join('');
-  $('lista-rutas').querySelectorAll('.elegir').forEach(b => b.onclick = () => elegir(b.dataset.id, true));
+    </article>`;
+  $('lista-rutas').querySelector('.elegir').onclick = () => elegir(p.id, true);
+  const parada = (s, n) => `<li><span class="num">${n}</span><div><h3>${esc(s.lugar)}</h3><p>${esc(s.detalle)}</p></div>${s.foto ? `<img class="mini" src="${esc(s.foto)}" alt="${esc(s.lugar)}" loading="lazy" />` : ''}</li>`;
+  $('itinerario').innerHTML = p.combina
+    ? p.combina.map(c => { const r = DATA.planes.find(x => x.id === c.plan); return `<li class="dia">${esc(c.dia)}</li>` + r.paradas.map((s, i) => parada(s, i + 1)).join(''); }).join('')
+    : p.paradas.map((s, i) => parada(s, i + 1)).join('');
 }
 
-function pintarTabs() {
-  const rutas = DATA.planes.filter(p => !p.destacado);
-  $('tabs').innerHTML = rutas.map((p, i) => `<button class="tab" role="tab" aria-selected="${i === 0}" data-id="${p.id}">${esc(p.ciudad)}</button>`).join('');
-  $('tabs').querySelectorAll('.tab').forEach(t => t.onclick = () => mostrarItinerario(t.dataset.id));
-  mostrarItinerario(rutas[0].id);
-}
-function mostrarItinerario(id) {
+function elegir(id, abrirHoja, cambiarAncla) {
   const p = DATA.planes.find(x => x.id === id);
-  $('tabs').querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', t.dataset.id === id));
-  $('itinerario').innerHTML = p.paradas.map((s, i) => `<li><span class="num">${i + 1}</span><div><h3>${esc(s.lugar)}</h3><p>${esc(s.detalle)}</p></div>${s.foto ? `<img class="mini" src="${esc(s.foto)}" alt="${esc(s.lugar)}" loading="lazy" />` : ''}</li>`).join('');
-}
-
-function elegir(id, abrirHoja) {
-  const p = DATA.planes.find(x => x.id === id);
+  pintarRuta(p);
+  if (cambiarAncla && p.ancla) history.replaceState(null, '', '#' + p.ancla);
   sel = { plan: p, fecha: p.fechas[0], personas: Math.min(sel.personas || 1, p.cupo) };
   pintarReserva();
-  document.querySelectorAll('.ruta').forEach(r => r.classList.toggle('activa', r.dataset.id === id));
   if (abrirHoja) {
     if (matchMedia('(max-width: 900px)').matches) hoja(true);
     else $('reserva').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -357,7 +359,7 @@ function pintarReserva() {
   const p = sel.plan;
   $('r-precio').textContent = cop(p.precio);
   $('r-opciones').innerHTML = DATA.planes.map(x => `<button class="opcion" aria-pressed="${x.id === p.id}" data-id="${x.id}"><span><b>${esc(x.nombre)}</b><small>${esc(x.duracion)}</small></span><span>${cop(x.precio)}</span></button>`).join('');
-  $('r-opciones').querySelectorAll('.opcion').forEach(b => b.onclick = () => elegir(b.dataset.id, false));
+  $('r-opciones').querySelectorAll('.opcion').forEach(b => b.onclick = () => elegir(b.dataset.id, false, true));
   $('r-fechas').innerHTML = p.fechas.map(f => `<button class="fecha" aria-pressed="${f === sel.fecha}" data-f="${f}">${fecha(f)}${p.destacado ? ' y dom.' : ''}</button>`).join('');
   $('r-fechas').querySelectorAll('.fecha').forEach(b => b.onclick = () => { sel.fecha = b.dataset.f; pintarReserva(); });
   $('r-personas').textContent = sel.personas;
