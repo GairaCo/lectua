@@ -89,8 +89,9 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 
       <section class="bloque">
         <h2>Lo que vas a vivir</h2>
-        <p>Antes de Macondo y del Nobel, Gabo fue un muchacho del Caribe en una ciudad fría y gris. Llegó en tren a Zipaquirá con 16 años, becado, a un internado donde escribía poemas. Después estudió Derecho en Bogotá sin muchas ganas, vivió en una pensión del centro y una tarde vio su primer cuento publicado mientras tomaba café en la Jiménez.</p>
-        <p>Caminamos esos lugares. En cada parada leemos un fragmento suyo y nos hacemos la pregunta que acompaña todo lo que hacemos en Lectua: <span class="pregunta">¿qué revela esta historia sobre mí?</span></p>
+        <p>Esto no es un recorrido turístico convencional; es un viaje en el tiempo y una expedición literaria.</p>
+        <p>Caminamos tras las pistas ocultas de Gabriel García Márquez en una ciudad que guarda las claves de su universo, para descubrir qué rol jugó el Nobel durante la toma del Palacio de Justicia en 1985, cómo sobrevivió al estallido del Bogotazo en 1948 y qué "fantasma" —el de la gramática de Miguel Antonio Caro— lo vigilaba desde una estatua frente a su pensión estudiantil.</p>
+        <p>A lo largo del camino, entrarás a un auténtico café de los años 40 para tomar algo en el mismo ambiente donde se escribía, cruzarás pasajes centenarios, leerás sus fragmentos en voz alta en los lugares exactos donde ocurrieron y terminarás la aventura con un reto final en el Museo del Oro: encontrar el mítico pescadito de oro que inspiró al coronel Aureliano Buendía.</p>
       </section>
 
 <style>
@@ -98,6 +99,7 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 .ruta { border: 1px solid var(--linea); border-radius: 16px; padding: 20px 22px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: start; }
 .ruta.activa { border-color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta); }
 .ruta .sub { color: var(--gris); font-size: .93rem; }
+.ruta .desc { margin-top: 10px; font-size: .97rem; }
 .ruta .precio { text-align: right; white-space: nowrap; }
 .ruta .precio b { font-size: 1.1rem; }
 .ruta .precio span { display: block; color: var(--gris); font-size: .85rem; }
@@ -308,10 +310,10 @@ function pintarRutas() {
   $('lista-rutas').innerHTML = DATA.planes.map(p => `
     <article class="ruta" data-id="${p.id}">
       <div><h3>${esc(p.nombre)}${p.destacado ? '<span class="etiqueta">Fin de semana</span>' : ''}</h3>
-        <div class="sub">${esc(p.subtitulo)} · ${esc(p.duracion)}</div></div>
+        <div class="sub">${esc(p.subtitulo)} · ${esc(p.duracion)}</div>${p.modalidad ? `<div class="sub">${esc(p.modalidad)}</div>` : ''}${p.descripcion ? `<p class="desc">${esc(p.descripcion)}</p>` : ''}</div>
       <div class="precio"><b>${cop(p.precio)}</b><span>por persona</span></div>
       <ul>${p.incluye.map(i => `<li>${check}<span>${esc(i)}</span></li>`).join('')}</ul>
-      <button class="elegir" data-id="${p.id}">Ver fechas de esta ruta</button>
+      <button class="elegir" data-id="${p.id}">${esc(p.boton || 'Ver fechas de esta ruta')}</button>
     </article>`).join('');
   $('lista-rutas').querySelectorAll('.elegir').forEach(b => b.onclick = () => elegir(b.dataset.id, true));
 }

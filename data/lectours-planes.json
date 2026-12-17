@@ -4,26 +4,73 @@
   "planes": [
     {
       "id": "gabo-candelaria",
-      "nombre": "Gabo en La Candelaria",
-      "subtitulo": "Caminata por el centro de Bogotá",
+      "nombre": "Ruta Bogotá",
+      "subtitulo": "Saltos en el tiempo y el reto del Pescadito de Oro",
       "ciudad": "Bogotá",
-      "duracion": "4 horas",
+      "duracion": "Medio día (4 horas)",
       "precio": 120000,
       "cupo": 15,
-      "fechas": ["2027-01-16", "2027-01-23", "2027-01-30"],
+      "fechas": [
+        "2027-01-16",
+        "2027-01-23",
+        "2027-01-30"
+      ],
       "incluye": [
-        "Lectura en voz alta de «La tercera resignación», su primer cuento",
-        "Un café de especialidad a mitad de camino",
-        "El sello de la ruta en tu Pasaporte Lectua"
+        "Acompañamiento literario y lecturas en voz alta.",
+        "Café de bienvenida en Juan Valdez (Centro Cultural Gabriel García Márquez).",
+        "Degustación tradicional en el Café San Moritz.",
+        "Entrada al Museo del Oro y reto literario.",
+        "Sello oficial en tu Pasaporte Lectua."
       ],
       "paradas": [
-        { "lugar": "Centro Cultural Gabriel García Márquez", "detalle": "Nos encontramos aquí, en la calle 11 #5-60, y arrancamos con su llegada a Bogotá." },
-        { "lugar": "La esquina de la Jiménez con Séptima", "detalle": "Aquí quedaba el café El Molino. En 1947, en una de sus mesas, Gabo vio su primer cuento publicado en El Espectador." },
-        { "lugar": "La calle Florián, hoy carrera Octava", "detalle": "La pensión de estudiantes costeños donde vivía mientras estudiaba Derecho en la Nacional, sin muchas ganas." },
-        { "lugar": "Séptima y Plaza de Bolívar", "detalle": "El 9 de abril de 1948 mataron a Gaitán, la ciudad ardió y la universidad cerró. Gabo se devolvió para la Costa." },
-        { "lugar": "La antigua sede de El Espectador", "detalle": "Avenida Jiménez #4-49. Volvió en 1954, ya como reportero y crítico de cine." },
-        { "lugar": "Parque de los Periodistas", "detalle": "Lleva su nombre desde 2014. Cerramos aquí con la conversación." }
-      ]
+        {
+          "lugar": "Café Juan Valdez – Centro Cultural Gabriel García Márquez",
+          "detalle": "Calle 11 # 5-60. Nuestro punto de partida. Con el primer café del día, preparamos la brújula para iniciar este viaje en el tiempo por el corazón de la ciudad."
+        },
+        {
+          "lugar": "La Calle del Florero y el Palacio de Justicia (Salto temporal a 1985)",
+          "detalle": "Caminamos por la carrera Séptima para detenernos en la histórica Calle del Florero. Aquí hacemos nuestro primer salto en el tiempo al año 1985: Gabo, ya consagrado como Premio Nobel y a pocos días de publicar \"El amor en los tiempos del cólera\", intenta intervenir en medio de la crisis de la toma del Palacio de Justicia."
+        },
+        {
+          "lugar": "La esquina de la Jiménez con Séptima (Salto temporal a 1948)",
+          "detalle": "Descendemos por el antiguo cauce del río San Francisco hasta el epicentro de la historia. Aquí hacemos nuestro segundo gran salto en el tiempo al 9 de abril de 1948: en esta esquina cayó asesinado Jorge Eliécer Gaitán, desatando el Bogotazo, la hecatombe que incendió la ciudad, cerró la universidad y obligó a Gabo a volver al Caribe. En este mismo cruce quedaba el mítico café El Molino, donde meses antes (en 1947) el joven escritor había visto su primer cuento publicado en El Espectador."
+        },
+        {
+          "lugar": "La Calle Florián y la Librería Merlín (Carrera Octava)",
+          "detalle": "Nos adentramos en la antigua calle Florián, arteria comercial y bohemia de mediados del siglo XX, para hacer una parada obligada en la Librería Merlín, un laberinto de libros usados lleno de tesoros escondidos que conserva el espíritu lector de la época."
+        },
+        {
+          "lugar": "La pensión de la Octava con Décima y el Mural de Gabo",
+          "detalle": "Llegamos a la esquina de la carrera Octava con calle Décima, donde quedaba la pensión de estudiantes costeños en la que vivió mientras estudiaba Derecho sin muchas ganas. Desde allí contemplamos el gran mural dedicado al escritor."
+        },
+        {
+          "lugar": "El Pasaje Hernández",
+          "detalle": "Nos devolvemos para atravesar el primer centro comercial de Bogotá, una joya arquitectónica republicana que conserva intacta la atmósfera de principios del siglo XX."
+        },
+        {
+          "lugar": "El Instituto Caro y Cuervo y \"El Fantasma de la Gramática\"",
+          "detalle": "Subimos por la calle Décima pasando por la calle y la plaza de los Periodistas hasta el Instituto Caro y Cuervo. Allí conocerás la historia de la estatua de Miguel Antonio Caro —que originalmente miraba hacia la pensión donde vivía Gabo— y cómo ese \"vigilante de la gramática\" parecía perseguirlo como escritor."
+        },
+        {
+          "lugar": "La antigua sede de El Espectador",
+          "detalle": "Avenida Jiménez # 4-49. El lugar al que regresó en 1954, ya convertido en un agudo reportero de crónicas y en el primer crítico de cine del país."
+        },
+        {
+          "lugar": "Café San Moritz",
+          "detalle": "Hacemos una pausa en el tiempo para entrar a uno de los cafés tradicionales más emblemáticos del centro, respirar la atmósfera de los años 40, comer algo típico y tomar café."
+        },
+        {
+          "lugar": "Eje Ambiental y Plaza de Santander",
+          "detalle": "Descendemos por toda la avenida Jiménez hasta desembocar en la histórica Plaza de Santander, puerta de entrada a nuestro destino final."
+        },
+        {
+          "lugar": "Museo del Oro: El reto del Pescadito de Oro",
+          "detalle": "Cerramos el recorrido dentro del museo con una misión: buscar entre sus vitrinas el mítico pescadito de oro precolombino, la pieza exacta que inspiró las joyas que fabricaba el coronel Aureliano Buendía en su taller de Macondo."
+        }
+      ],
+      "modalidad": "Recorrido peatonal por el centro histórico (hasta 15 personas).",
+      "descripcion": "Una expedición urbana por la Bogotá que marcó a García Márquez. Viaja en el tiempo a 1948 y 1985, entra a un café tradicional de los años 40, descubre al \"fantasma de la gramática\" que vigilaba su pensión y cierra con la misión de encontrar el mítico pescadito de oro en el Museo del Oro.",
+      "boton": "Reservar Ruta Bogotá"
     },
     {
       "id": "gabo-zipaquira",
@@ -33,7 +80,11 @@
       "duracion": "Día completo",
       "precio": 220000,
       "cupo": 15,
-      "fechas": ["2027-01-17", "2027-01-24", "2027-01-31"],
+      "fechas": [
+        "2027-01-17",
+        "2027-01-24",
+        "2027-01-31"
+      ],
       "incluye": [
         "Transporte de ida y vuelta desde Bogotá",
         "Lectura en el antiguo Liceo donde estudió",
@@ -41,12 +92,30 @@
         "El sello de la ruta en tu Pasaporte Lectua"
       ],
       "paradas": [
-        { "lugar": "La estación del tren", "detalle": "Gabo llegó aquí el 8 de marzo de 1943, con 16 años y una beca para terminar el bachillerato." },
-        { "lugar": "El antiguo Liceo Nacional de Varones", "detalle": "Hoy es el Centro Cultural Zipaquirá. Fue su internado hasta 1946; aquí escribía en la Gaceta Literaria del colegio." },
-        { "lugar": "El Club Social", "detalle": "Calle 4 #7-33. Desde ese balcón dio un discurso el 8 de mayo de 1945, por el fin de la Segunda Guerra Mundial." },
-        { "lugar": "Casa Museo Quevedo Zornoza", "detalle": "Calle 3 #7-69. Aquí se guarda el himno del Liceo, con letra suya." },
-        { "lugar": "Plaza de los Comuneros", "detalle": "Los domingos había retreta y él no se la perdía." },
-        { "lugar": "Parque Villaveces", "detalle": "La entrada a las minas de sal, construida en sus años de estudiante." }
+        {
+          "lugar": "La estación del tren",
+          "detalle": "Gabo llegó aquí el 8 de marzo de 1943, con 16 años y una beca para terminar el bachillerato."
+        },
+        {
+          "lugar": "El antiguo Liceo Nacional de Varones",
+          "detalle": "Hoy es el Centro Cultural Zipaquirá. Fue su internado hasta 1946; aquí escribía en la Gaceta Literaria del colegio."
+        },
+        {
+          "lugar": "El Club Social",
+          "detalle": "Calle 4 #7-33. Desde ese balcón dio un discurso el 8 de mayo de 1945, por el fin de la Segunda Guerra Mundial."
+        },
+        {
+          "lugar": "Casa Museo Quevedo Zornoza",
+          "detalle": "Calle 3 #7-69. Aquí se guarda el himno del Liceo, con letra suya."
+        },
+        {
+          "lugar": "Plaza de los Comuneros",
+          "detalle": "Los domingos había retreta y él no se la perdía."
+        },
+        {
+          "lugar": "Parque Villaveces",
+          "detalle": "La entrada a las minas de sal, construida en sus años de estudiante."
+        }
       ]
     },
     {
@@ -57,7 +126,9 @@
       "duracion": "Sábado y domingo",
       "precio": 310000,
       "cupo": 12,
-      "fechas": ["2027-01-23"],
+      "fechas": [
+        "2027-01-23"
+      ],
       "destacado": true,
       "incluye": [
         "La Candelaria el sábado y Zipaquirá el domingo",
@@ -67,8 +138,14 @@
         "Café y refrigerio"
       ],
       "paradas": [
-        { "lugar": "Sábado · Bogotá", "detalle": "El estudiante de Derecho, la pensión, El Molino y el 9 de abril." },
-        { "lugar": "Domingo · Zipaquirá", "detalle": "El internado, el discurso del balcón y el himno del Liceo." }
+        {
+          "lugar": "Sábado · Bogotá",
+          "detalle": "El estudiante de Derecho, la pensión, El Molino y el 9 de abril."
+        },
+        {
+          "lugar": "Domingo · Zipaquirá",
+          "detalle": "El internado, el discurso del balcón y el himno del Liceo."
+        }
       ]
     }
   ]
