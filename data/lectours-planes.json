@@ -100,11 +100,13 @@
       "paradas": [
         {
           "lugar": "La estación del tren",
-          "detalle": "Gabo llegó aquí el 8 de marzo de 1943, con 16 años y una beca para terminar el bachillerato."
+          "detalle": "Gabo llegó aquí el 8 de marzo de 1943, con 16 años y una beca para terminar el bachillerato.",
+          "foto": "assets/lectours/gabo/zipa-estacion-tren.webp"
         },
         {
           "lugar": "El antiguo Liceo Nacional de Varones",
-          "detalle": "Hoy es el Centro Cultural Zipaquirá. Fue su internado hasta 1946; aquí escribía en la Gaceta Literaria del colegio."
+          "detalle": "Hoy es el Centro Cultural Zipaquirá. Fue su internado hasta 1946; aquí escribía en la Gaceta Literaria del colegio.",
+          "foto": "assets/lectours/gabo/zipa-casa-del-nobel.webp"
         },
         {
           "lugar": "El Club Social",
@@ -120,7 +122,8 @@
         },
         {
           "lugar": "Parque Villaveces",
-          "detalle": "La entrada a las minas de sal, construida en sus años de estudiante."
+          "detalle": "La entrada a las minas de sal, construida en sus años de estudiante.",
+          "foto": "assets/lectours/gabo/zipa-catedral-de-sal.webp"
         }
       ]
     },
