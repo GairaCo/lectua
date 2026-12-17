@@ -61,7 +61,7 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
   <header class="cabeza">
     <div class="tipo">Lectour · Experiencia literaria</div>
     <h1>Tras los pasos de Gabo en Bogotá y Zipaquirá</h1>
-    <div class="datos"><span>Organizada por Lectua</span><span>·</span><span>En español</span><span>·</span><span>Grupos pequeños</span></div>
+    <p class="datos">Organiza Lectua · En español · Grupos pequeños</p>
   </header>
 
   <div class="layout">
@@ -192,8 +192,8 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
   .barra span { color: var(--gris); font-size: .85rem; }
 }
 @media (max-width: 560px) {
-  .galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -24px; padding: 0 24px; scroll-padding-inline: 24px; gap: 10px; }
-  .galeria figure { flex: 0 0 72%; scroll-snap-align: start; }
+  .galeria { gap: 8px; }
+  .cabeza .datos { font-size: .85rem; gap: 2px 8px; }
   .fotos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 10px -24px 0; padding: 0 24px; scroll-padding-inline: 24px; }
   .fotos img { flex: 0 0 44%; scroll-snap-align: start; }
   .itinerario .mini { width: 64px; height: 64px; }
