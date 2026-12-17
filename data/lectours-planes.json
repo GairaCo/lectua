@@ -129,7 +129,33 @@
         }
       ],
       "pestana": "Zipaquirá",
-      "ancla": "zipaquira"
+      "ancla": "zipaquira",
+      "galeria": [
+        {
+          "src": "assets/lectours/gabo/zipa-estacion-tren.webp",
+          "alt": "Estación del tren de Zipaquirá"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-estacion-fachada.webp",
+          "alt": "Fachada de la estación del tren de Zipaquirá"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-casa-del-nobel.webp",
+          "alt": "Casa del Nobel, antiguo Liceo Nacional de Varones"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-casa-del-nobel-patio.webp",
+          "alt": "Patio de la Casa del Nobel"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-casa-retrato-gabo.webp",
+          "alt": "Casa con el retrato de Gabo en Zipaquirá"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-catedral-de-sal.webp",
+          "alt": "Catedral de Sal de Zipaquirá"
+        }
+      ]
     },
     {
       "id": "vivir-para-contarla",
