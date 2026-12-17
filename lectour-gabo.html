@@ -100,6 +100,9 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
         <p>Esto no es un recorrido turístico convencional; es un viaje en el tiempo y una expedición literaria.</p>
         <p>Caminamos tras las pistas ocultas de Gabriel García Márquez en una ciudad que guarda las claves de su universo, para descubrir qué rol jugó el Nobel durante la toma del Palacio de Justicia en 1985, cómo sobrevivió al estallido del Bogotazo en 1948 y qué "fantasma" —el de la gramática de Miguel Antonio Caro— lo vigilaba desde una estatua frente a su pensión estudiantil.</p>
         <p>A lo largo del camino, entrarás a un auténtico café de los años 40 para tomar algo en el mismo ambiente donde se escribía, cruzarás pasajes centenarios, leerás sus fragmentos en voz alta en los lugares exactos donde ocurrieron y terminarás la aventura con un reto final en el Museo del Oro: encontrar el mítico pescadito de oro que inspiró al coronel Aureliano Buendía.</p>
+        <h3 class="sub-h3">En Zipaquirá</h3>
+        <p>Antes de Macondo y del Nobel, Zipaquirá fue "la quinta estación" de Gabo —el quinto lugar del mundo donde más tiempo vivió— y la verdadera cuna de su oficio literario.</p>
+        <p>Entre 1943 y 1946, un adolescente del Caribe aterrizó en esta "Villa Ahumada", un pueblo frío y cubierto por el hollín de los hornos de sal. Caminaremos por las mismas calles de nombres picarescos que recorrió de joven, entraremos a su antiguo internado para descubrir sus fugas nocturnas por la ventana, leeremos el primer poema que publicó en la prensa nacional (inspirado en un amor trágico) y veremos en persona la máquina de escribir original donde tecleó sus primeros versos, cerrando nuestro viaje bajo tierra en la monumental Catedral de Sal.</p>
       </section>
 
 <style>
@@ -123,6 +126,8 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 .tab[aria-selected="true"] { background: var(--tinta); color: var(--blanco); border-color: var(--tinta); }
 .itinerario { list-style: none; display: grid; gap: 22px; }
 .sub-h { margin-top: 32px; }
+.sub-h3 { margin: 20px 0 8px; font-size: 1.1rem; font-weight: 900; }
+.ruta .nota-ruta { grid-column: 1 / -1; color: var(--gris); font-size: .9rem; font-style: italic; }
 .itinerario .dia { display: block; font-weight: 900; font-size: 1.05rem; padding-top: 6px; border-top: 1px solid var(--linea); padding-top: 18px; }
 .itinerario .dia:first-child { border-top: 0; padding-top: 0; }
 .itinerario li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 14px; }
@@ -167,8 +172,8 @@ legend { font-weight: 700; margin-bottom: 8px; }
       <section class="bloque">
         <h2>Dónde nos encontramos</h2>
         <div class="encuentro">
-          <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>La Candelaria</b><span>Centro Cultural Gabriel García Márquez, calle 11 #5-60, Bogotá.</span></p></div>
-          <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>Zipaquirá</b><span>Salimos desde Bogotá. Te confirmamos el punto de salida cuando reserves.</span></p></div>
+          <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>Ruta Bogotá y Día 2 del Tour Mixto</b><span>Centro Cultural Gabriel García Márquez (Café Juan Valdez), Calle 11 # 5-60, La Candelaria, Bogotá.</span></p></div>
+          <div><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>Ruta Zipaquirá y Día 1 del Tour Mixto</b><span>Salimos desde Bogotá en transporte privado (punto de encuentro en el norte de Bogotá o en La Candelaria, confirmado al reservar). Si ya te encuentras en Zipaquirá, nos vemos directamente en la Estación del Tren (Calle 4 con Carrera 11).</span></p></div>
         </div>
         <p class="aviso">Estamos abriendo las primeras fechas. Aparta tu cupo sin pagar: te escribimos para confirmar la fecha y el pago.</p>
       </section>
@@ -420,12 +425,13 @@ function pintarRuta(p) {
       <div class="precio"><b>${cop(p.precio)}</b><span>por persona</span></div>
       ${p.galeria ? `<div class="tira">${p.galeria.map(f => `<img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy" />`).join('')}</div>` : ''}
       <ul>${p.incluye.map(i => `<li>${check}<span>${esc(i)}</span></li>`).join('')}</ul>
+      ${p.nota ? `<p class="nota-ruta">${esc(p.nota)}</p>` : ''}
       <button class="elegir" data-id="${p.id}">${esc(p.boton || 'Ver fechas de esta ruta')}</button>
     </article>`;
   $('lista-rutas').querySelector('.elegir').onclick = () => elegir(p.id, true);
   const parada = (s, n) => `<li><span class="num">${n}</span><div><h3>${esc(s.lugar)}</h3><p>${esc(s.detalle)}</p></div>${s.foto ? `<img class="mini" src="${esc(s.foto)}" alt="${esc(s.lugar)}" loading="lazy" />` : ''}</li>`;
-  $('itinerario').innerHTML = p.combina
-    ? p.combina.map(c => { const r = DATA.planes.find(x => x.id === c.plan); return `<li class="dia">${esc(c.dia)}</li>` + r.paradas.map((s, i) => parada(s, i + 1)).join(''); }).join('')
+  $('itinerario').innerHTML = p.dias
+    ? p.dias.map(d => `<li class="dia">${esc(d.dia)}</li>` + d.momentos.map((s, i) => parada(s, i + 1)).join('')).join('')
     : p.paradas.map((s, i) => parada(s, i + 1)).join('');
 }
 

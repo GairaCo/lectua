@@ -82,10 +82,10 @@
     },
     {
       "id": "gabo-zipaquira",
-      "nombre": "Gabo en Zipaquirá",
-      "subtitulo": "Día de paseo desde Bogotá",
+      "nombre": "Ruta Zipaquirá",
+      "subtitulo": "\"La Quinta Estación\": De la Villa Ahumada a la Catedral de Sal",
       "ciudad": "Zipaquirá",
-      "duracion": "Día completo",
+      "duracion": "Día completo (aprox. 7 a 8 horas, saliendo desde Bogotá)",
       "precio": 220000,
       "cupo": 15,
       "fechas": [
@@ -94,37 +94,44 @@
         "2027-01-31"
       ],
       "incluye": [
-        "Transporte de ida y vuelta desde Bogotá",
-        "Lectura en el antiguo Liceo donde estudió",
-        "Refrigerio",
-        "El sello de la ruta en tu Pasaporte Lectua"
+        "Transporte ida y vuelta desde Bogotá (o encuentro en Zipaquirá, según modalidad).",
+        "Acompañamiento literario y lecturas en voz alta durante todo el recorrido.",
+        "Golosina tradicional de bienvenida (homenaje a la tienda de Doña Enriqueta).",
+        "Onces santafereñas tradicionales en el centro histórico.",
+        "Entrada al Museo de Zipaquirá – Casa Quevedo Zornoza.",
+        "Entrada y recorrido guiado en la Catedral de Sal de Zipaquirá.",
+        "Mapa literario de la Zipaquirá de 1944 y sello oficial en tu Pasaporte Lectua."
       ],
       "paradas": [
         {
-          "lugar": "La estación del tren",
-          "detalle": "Gabo llegó aquí el 8 de marzo de 1943, con 16 años y una beca para terminar el bachillerato.",
+          "lugar": "La Estación del Tren (Calle 4 con Carrera 11)",
+          "detalle": "Nuestro punto de partida en Zipaquirá. Frente a esta joya republicana de 1927 revivimos el choque térmico y cultural de marzo de 1943, cuando un adolescente de 16 años bajó del tren buscando su internado. Recordaremos el billar diagonal donde los internos se asomaban al mundo adulto y la tienda de golosinas de Doña Enriqueta, donde Gabo compraba dulces sabaneros como antídoto contra el frío y la nostalgia.",
           "foto": "assets/lectours/gabo/zipa-estacion-tren.webp"
         },
         {
-          "lugar": "El antiguo Liceo Nacional de Varones",
-          "detalle": "Hoy es el Centro Cultural Zipaquirá. Fue su internado hasta 1946; aquí escribía en la Gaceta Literaria del colegio.",
+          "lugar": "El antiguo Liceo Nacional de Varones (Hoy Centro Cultural Casa del Nobel)",
+          "detalle": "Entramos al claustro colonial donde vivió interno hasta 1946 para descubrir el \"detrás de cámaras\" del mito: veremos el registro de su matrícula #168 (la prueba documental que fijó 1927 como su año exacto de nacimiento), hablaremos de los espantos del colegio como el \"monje sin cabeza\" —cuyos terrores nocturnos le ganaron una habitación privada para leer a escondidas—, sus caricaturas desde la última fila, su lectura temprana de Kafka y las sábanas anudadas con las que se escapaba por la ventana.",
           "foto": "assets/lectours/gabo/zipa-casa-del-nobel.webp"
         },
         {
-          "lugar": "El Club Social",
-          "detalle": "Calle 4 #7-33. Desde ese balcón dio un discurso el 8 de mayo de 1945, por el fin de la Segunda Guerra Mundial."
+          "lugar": "Parque de la Floresta / Plaza de los Mártires (Carrera 8 con Calle 8)",
+          "detalle": "Nos alejamos del bullicio hacia este parque arbolado para vivir el momento más poético del recorrido. Evocaremos los antiguos huertos frutales de La Lorena y la trágica historia de Lolita Porras, su amor platónico y pianista que murió de tifus (prefigurando las fiebres amorosas de \"El amor en los tiempos del cólera\"). Allí leeremos en voz alta \"Canción\", el poema que Gabo le dedicó bajo el seudónimo de Javier Garcés y que se convirtió en su primera publicación nacional en El Tiempo (1944)."
         },
         {
-          "lugar": "Casa Museo Quevedo Zornoza",
-          "detalle": "Calle 3 #7-69. Aquí se guarda el himno del Liceo, con letra suya."
+          "lugar": "Plaza de los Comuneros, el antiguo Club Social Zipa y \"Las Onces\"",
+          "detalle": "En el corazón colonial de la ciudad, frente a los balcones históricos de la plaza, descubrimos su faceta de líder y orador público: desde el balcón del antiguo Club Social (Calle 4 # 7-33) arengó a la multitud en mayo de 1945 celebrando el fin de la Segunda Guerra Mundial, tras haber pronunciado su primera oración fúnebre en el entierro del rector Alejandro Ramos. Aquí hacemos una pausa para tomar \"las onces\" tradicionales, rescatando el nombre del antiguo salón de té y las calles picarescas de 1944 (como la Calle del Infierno, la Calle de la Ropa y el Puente de la Envidia)."
         },
         {
-          "lugar": "Plaza de los Comuneros",
-          "detalle": "Los domingos había retreta y él no se la perdía."
+          "lugar": "Casa Museo Quevedo Zornoza (Calle 3 # 7-69)",
+          "detalle": "Visitamos la casona de su maestro de música y estética, Guillermo Quevedo Zornoza. En su habitación veremos en persona una reliquia literaria: la máquina de escribir mecánica Underwood No. 5 original en la que el joven García Márquez pasó en limpio sus primeros poemas, artículos y textos escolares."
         },
         {
-          "lugar": "Parque Villaveces",
-          "detalle": "La entrada a las minas de sal, construida en sus años de estudiante.",
+          "lugar": "Teatro Roberto Mac-Douall y Parque Villaveces",
+          "detalle": "Caminamos hacia la ruta de ascenso a las minas pasando frente al Teatro Mac-Douall —donde se escapaba de noche a ver cine— y el Parque Villaveces, inaugurado en 1944 mientras Gabo estudiaba en la ciudad, conectando su ojo de caricaturista con su futura vocación cinematográfica."
+        },
+        {
+          "lugar": "La Catedral de Sal (Cierre simbólico bajo tierra)",
+          "detalle": "Cerramos la jornada descendiendo a las profundidades de la mina. Aunque la Catedral subterránea se inauguró años después de su partida, este cierre honra el tiempo circular de su literatura: conecta la \"Villa Ahumada\" de los años 40 y aquella fuga nocturna en la que Gabo escapó del colegio para conocer de cerca el trabajo de los horneros de sal, pasando del humo y el hollín de la superficie a la luz esculpida bajo tierra.",
           "foto": "assets/lectours/gabo/zipa-catedral-de-sal.webp"
         }
       ],
@@ -155,14 +162,17 @@
           "src": "assets/lectours/gabo/zipa-catedral-de-sal.webp",
           "alt": "Catedral de Sal de Zipaquirá"
         }
-      ]
+      ],
+      "modalidad": "Expedición literaria y cultural en grupo pequeño (hasta 15 personas).",
+      "descripcion": "Descubre la verdadera cuna literaria de García Márquez en la fría \"Villa Ahumada\" de los años 40. Recorre su antiguo internado, conoce la historia de su primer amor y su debut en El Tiempo, mira la máquina de escribir original donde nacieron sus primeros textos y cierra el viaje descendiendo a la Catedral de Sal.",
+      "boton": "Reservar Ruta Zipaquirá"
     },
     {
       "id": "vivir-para-contarla",
-      "nombre": "Vivir para contarla",
-      "subtitulo": "Las dos rutas en un fin de semana",
+      "nombre": "Experiencia integral (2 días)",
+      "subtitulo": "De la Villa Ahumada a Macondo (Zipaquirá + Bogotá)",
       "ciudad": "Bogotá y Zipaquirá",
-      "duracion": "Sábado y domingo",
+      "duracion": "2 días completos (Día 1 en Zipaquirá / Día 2 en Bogotá)",
       "precio": 310000,
       "cupo": 12,
       "fechas": [
@@ -170,11 +180,10 @@
       ],
       "destacado": true,
       "incluye": [
-        "La Candelaria el sábado y Zipaquirá el domingo",
-        "Transporte de ida y vuelta a Zipaquirá",
-        "Tu Pasaporte Lectua físico, con los dos sellos",
-        "Un mapa de lectura de Gabo hecho con el Ficciograma",
-        "Café y refrigerio"
+        "Todo lo incluido en la Ruta Zipaquirá (Día 1: transporte desde Bogotá, onces tradicionales, entradas a Casa Museo Quevedo Zornoza y Catedral de Sal).",
+        "Todo lo incluido en la Ruta Bogotá (Día 2: café en Juan Valdez, degustación en Café San Moritz, entrada al Museo del Oro y reto del Pescadito de Oro).",
+        "Acompañamiento permanente de Andrés Henao y lecturas en voz alta.",
+        "Doble sello conmemorativo en tu Pasaporte Lectua."
       ],
       "paradas": [
         {
@@ -188,14 +197,44 @@
       ],
       "pestana": "Bogotá + Zipaquirá",
       "ancla": "bogota-zipaquira",
-      "combina": [
+      "modalidad": "Inmersión literaria total (hasta 15 personas).",
+      "descripcion": "La experiencia definitiva del centenario. El primer día viajamos al origen adolescente del escritor en Zipaquirá, entre internados, primeros versos y socavones de sal; el segundo día saltamos en el tiempo por la Bogotá del Bogotazo y el Nobel hasta encontrar el mítico pescadito de oro.",
+      "boton": "Reservar Tour 2 Días",
+      "nota": "No incluye alojamiento ni cenas en Bogotá, para que cada viajero elija a su gusto.",
+      "dias": [
         {
-          "dia": "Sábado · Bogotá",
-          "plan": "gabo-candelaria"
+          "dia": "Día 1: Zipaquirá — La Quinta Estación (El origen adolescente)",
+          "momentos": [
+            {
+              "lugar": "Mañana",
+              "detalle": "Salida desde Bogotá hacia Zipaquirá. Recorrido por la Estación del Tren (Doña Enriqueta), inmersión en el antiguo Liceo Nacional (matrícula #168, fugas por la ventana, Kafka y caricaturas) y lectura de \"Canción\" en el Parque de la Floresta."
+            },
+            {
+              "lugar": "Mediodía",
+              "detalle": "Plaza de los Comuneros, historia del balcón del Club Social, parada de \"onces\" tradicionales y visita a la Casa Museo Quevedo Zornoza para ver la máquina Underwood original."
+            },
+            {
+              "lugar": "Tarde",
+              "detalle": "Paso por el Teatro Mac-Douall y Parque Villaveces, ascenso y recorrido subterráneo por la Catedral de Sal. Regreso a Bogotá."
+            }
+          ]
         },
         {
-          "dia": "Domingo · Zipaquirá",
-          "plan": "gabo-zipaquira"
+          "dia": "Día 2: Bogotá — Saltos en el tiempo y el reto del Pescadito de Oro (La forja del escritor y el Nobel)",
+          "momentos": [
+            {
+              "lugar": "Mañana",
+              "detalle": "Encuentro en Café Juan Valdez (Centro Cultural Gabriel García Márquez). Saltos temporales en la Calle del Florero (toma del Palacio de Justicia, 1985) y la Jiménez con Séptima (el Bogotazo de 1948 y el café El Molino). Parada en Librería Merlín y la pensión estudiantil de la Octava con Décima."
+            },
+            {
+              "lugar": "Mediodía",
+              "detalle": "Cruce por el Pasaje Hernández, visita al Instituto Caro y Cuervo (\"el fantasma de la gramática\"), paso por la antigua sede de El Espectador y pausa tradicional en el Café San Moritz."
+            },
+            {
+              "lugar": "Tarde",
+              "detalle": "Descenso por el Eje Ambiental hasta la Plaza de Santander e ingreso al Museo del Oro para cumplir la misión final: encontrar el pescadito de oro del coronel Aureliano Buendía."
+            }
+          ]
         }
       ]
     }
