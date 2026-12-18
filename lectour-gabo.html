@@ -158,6 +158,19 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .check input { margin-top: 4px; width: 18px; height: 18px; flex: none; accent-color: var(--tinta); }
 .opina .btn { width: auto; padding: 14px 28px; }
 .gracias { background: #e3f0e4; color: var(--ok); border-radius: 12px; padding: 16px 18px; }
+#opina { position: fixed; top: 0; right: 0; bottom: 0; width: min(480px, 100%); margin: 0; background: var(--blanco); z-index: 95; overflow-y: auto; padding: 56px 24px 32px; box-shadow: -8px 0 30px rgba(20, 18, 14, .18); border: 0; }
+#opina[hidden] { display: none; }
+#opina > p { margin-bottom: 18px; }
+.cerrar-opina { position: absolute; top: 8px; right: 10px; width: 44px; height: 44px; border: 0; background: none; font-size: 1.7rem; cursor: pointer; color: var(--gris); }
+.velo-opina { position: fixed; inset: 0; background: rgba(20, 18, 14, .45); z-index: 94; }
+.velo-opina[hidden] { display: none; }
+.btn-opina { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 45; display: flex; align-items: center; gap: 8px; writing-mode: vertical-rl; background: var(--tinta); color: var(--blanco); border: 0; border-radius: 12px 0 0 12px; padding: 16px 10px; font: 700 .92rem 'Lato', sans-serif; cursor: pointer; box-shadow: 0 4px 16px rgba(20, 18, 14, .25); }
+.btn-opina svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; transform: rotate(90deg); }
+.btn-opina[hidden] { display: none; }
+@media (max-width: 900px) {
+  .btn-opina { writing-mode: horizontal-tb; top: auto; bottom: 84px; right: 14px; transform: none; border-radius: 999px; padding: 11px 16px; min-height: 44px; }
+  .btn-opina svg { transform: none; }
+}
 @media (max-width: 560px) { .dos { grid-template-columns: minmax(0, 1fr); } .opina .btn { width: 100%; } }
 .aviso { background: var(--suave); border-radius: 12px; padding: 14px 16px; font-size: .92rem; color: var(--gris); margin-top: 16px; }
 </style>
@@ -179,8 +192,9 @@ legend { font-weight: 700; margin-bottom: 8px; }
         <p class="aviso">Estamos abriendo las primeras fechas. Aparta tu cupo sin pagar: te escribimos para confirmar la fecha y el pago.</p>
       </section>
 
-      <section class="bloque" id="opina">
-        <h2>¿Qué te pareció?</h2>
+      <section class="bloque" id="opina" role="dialog" aria-modal="true" aria-labelledby="opina-t" hidden>
+        <button class="cerrar-opina" type="button" onclick="opina(false)" aria-label="Cerrar">&times;</button>
+        <h2 id="opina-t">¿Qué te pareció?</h2>
         <p>Estamos armando estas rutas y tu opinión nos ayuda a hacerlas mejor. Son 6 preguntas y toma un minuto.</p>
         <form id="form-opina" class="opina" novalidate>
           <fieldset><legend>¿Qué ruta te llama más?</legend>
@@ -304,6 +318,8 @@ legend { font-weight: 700; margin-bottom: 8px; }
 </main>
 
 <div class="velo" id="velo" onclick="hoja(false)"></div>
+<div class="velo-opina" id="velo-opina" onclick="opina(false)" hidden></div>
+<button class="btn-opina" id="btn-opina" type="button" onclick="opina(true)" aria-controls="opina"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>¿Qué te pareció?</span></button>
 <div class="barra">
   <div><b id="b-precio"></b><span>por persona</span></div>
   <button class="btn btn-oro" onclick="hoja(true)">Ver fechas</button>
@@ -556,6 +572,14 @@ async function revisarRetornoWompi() {
   history.replaceState(null, '', location.pathname);
 }
 
+function opina(abrir) {
+  $('opina').hidden = !abrir; $('velo-opina').hidden = !abrir; $('btn-opina').hidden = abrir;
+  document.body.style.overflow = abrir ? 'hidden' : '';
+  if (abrir) { $('opina').scrollTop = 0; $('opina').querySelector('.cerrar-opina').focus(); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('opina').hidden) opina(false); });
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#opina"]'); if (a) { e.preventDefault(); opina(true); } });
+if (location.hash === '#opina') setTimeout(() => opina(true), 300);
 $('form-opina').addEventListener('submit', async ev => {
   ev.preventDefault();
   const f = ev.target, val = n => (f.querySelector(`input[name="${n}"]:checked`) || {}).value || null;
