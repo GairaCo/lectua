@@ -78,7 +78,33 @@
       "descripcion": "Una expedición urbana por la Bogotá que marcó a García Márquez. Viaja en el tiempo a 1948 y 1985, entra a un café tradicional de los años 40, descubre al \"fantasma de la gramática\" que vigilaba su pensión y cierra con la misión de encontrar el mítico pescadito de oro en el Museo del Oro.",
       "boton": "Reservar Ruta Bogotá",
       "pestana": "Bogotá",
-      "ancla": "bogota"
+      "ancla": "bogota",
+      "galeria": [
+        {
+          "src": "assets/lectours/gabo/edificio-el-tiempo.webp",
+          "alt": "Esquina de la Jiménez con Séptima"
+        },
+        {
+          "src": "assets/lectours/gabo/mural-gabo-aereo.webp",
+          "alt": "Mural de Gabo en la Octava con Décima"
+        },
+        {
+          "src": "assets/lectours/gabo/pasaje-hernandez.webp",
+          "alt": "Pasaje Hernández"
+        },
+        {
+          "src": "assets/lectours/gabo/academia-estatua-caro.webp",
+          "alt": "Estatua de Miguel Antonio Caro, Instituto Caro y Cuervo"
+        },
+        {
+          "src": "assets/lectours/gabo/cafe-san-moritz.webp",
+          "alt": "Café San Moritz"
+        },
+        {
+          "src": "assets/lectours/gabo/pieza-museo-del-oro.webp",
+          "alt": "Pieza del Museo del Oro"
+        }
+      ]
     },
     {
       "id": "gabo-zipaquira",
@@ -235,6 +261,56 @@
               "detalle": "Descenso por el Eje Ambiental hasta la Plaza de Santander e ingreso al Museo del Oro para cumplir la misión final: encontrar el pescadito de oro del coronel Aureliano Buendía."
             }
           ]
+        }
+      ],
+      "galeria": [
+        {
+          "src": "assets/lectours/gabo/zipa-estacion-tren.webp",
+          "alt": "Estación del tren de Zipaquirá"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-estacion-fachada.webp",
+          "alt": "Fachada de la estación del tren de Zipaquirá"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-casa-del-nobel.webp",
+          "alt": "Casa del Nobel, antiguo Liceo Nacional de Varones"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-casa-del-nobel-patio.webp",
+          "alt": "Patio de la Casa del Nobel"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-casa-retrato-gabo.webp",
+          "alt": "Casa con el retrato de Gabo en Zipaquirá"
+        },
+        {
+          "src": "assets/lectours/gabo/zipa-catedral-de-sal.webp",
+          "alt": "Catedral de Sal de Zipaquirá"
+        },
+        {
+          "src": "assets/lectours/gabo/edificio-el-tiempo.webp",
+          "alt": "Esquina de la Jiménez con Séptima"
+        },
+        {
+          "src": "assets/lectours/gabo/mural-gabo-aereo.webp",
+          "alt": "Mural de Gabo en la Octava con Décima"
+        },
+        {
+          "src": "assets/lectours/gabo/pasaje-hernandez.webp",
+          "alt": "Pasaje Hernández"
+        },
+        {
+          "src": "assets/lectours/gabo/academia-estatua-caro.webp",
+          "alt": "Estatua de Miguel Antonio Caro, Instituto Caro y Cuervo"
+        },
+        {
+          "src": "assets/lectours/gabo/cafe-san-moritz.webp",
+          "alt": "Café San Moritz"
+        },
+        {
+          "src": "assets/lectours/gabo/pieza-museo-del-oro.webp",
+          "alt": "Pieza del Museo del Oro"
         }
       ]
     }

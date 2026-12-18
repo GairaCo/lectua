@@ -111,8 +111,9 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 .ruta.activa { border-color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta); }
 .ruta .sub { color: var(--gris); font-size: .93rem; }
 .ruta .desc { margin-top: 10px; font-size: .97rem; }
-.tira { grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 8px; padding-bottom: 4px; }
-.tira img { flex: 0 0 160px; height: 120px; object-fit: cover; border-radius: 10px; scroll-snap-align: start; display: block; }
+.tira { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+.tira img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
+.fotos img, .tira img, .itinerario .foto { cursor: zoom-in; }
 .ruta .precio { text-align: right; white-space: nowrap; }
 .ruta .precio b { font-size: 1.1rem; }
 .ruta .precio span { display: block; color: var(--gris); font-size: .85rem; }
@@ -130,8 +131,8 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 .ruta .nota-ruta { grid-column: 1 / -1; color: var(--gris); font-size: .9rem; font-style: italic; }
 .itinerario .dia { display: block; font-weight: 900; font-size: 1.05rem; padding-top: 6px; border-top: 1px solid var(--linea); padding-top: 18px; }
 .itinerario .dia:first-child { border-top: 0; padding-top: 0; }
-.itinerario li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 14px; }
-.itinerario .mini { width: 88px; height: 88px; object-fit: cover; border-radius: 12px; display: block; }
+.itinerario li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; }
+.itinerario .foto { width: 100%; max-width: 420px; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; display: block; margin-top: 10px; }
 .itinerario .num { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--tinta); display: grid; place-items: center; font-size: .8rem; font-weight: 700; }
 .itinerario p { color: var(--gris); font-size: .95rem; margin-top: 2px; }
 .encuentro { display: grid; gap: 14px; }
@@ -237,8 +238,9 @@ legend { font-weight: 700; margin-bottom: 8px; }
 .campo > label, .campo > .lbl { display: block; font-size: .8rem; font-weight: 900; margin-bottom: 8px; }
 .opciones { display: grid; gap: 8px; }
 .opcion { display: flex; justify-content: space-between; gap: 10px; border: 1px solid var(--linea); border-radius: 12px; padding: 12px 14px; cursor: pointer; text-align: left; background: var(--blanco); min-height: 44px; }
+.opcion > span:first-child { flex: 1 1 auto; min-width: 0; }
 .opcion small { color: var(--gris); display: block; font-size: .82rem; }
-.opcion > span:last-child { white-space: nowrap; font-weight: 700; }
+.opcion > span:last-child { white-space: nowrap; font-weight: 700; flex: none; }
 .opcion[aria-pressed="true"] { border-color: var(--tinta); box-shadow: 0 0 0 1px var(--tinta); }
 .fechas { display: flex; flex-wrap: wrap; gap: 8px; }
 .fecha { border: 1px solid var(--linea); border-radius: 12px; padding: 10px 12px; cursor: pointer; background: var(--blanco); font-size: .9rem; min-height: 44px; }
@@ -272,9 +274,8 @@ legend { font-weight: 700; margin-bottom: 8px; }
 @media (max-width: 560px) {
   .galeria { gap: 8px; }
   .cabeza .datos { font-size: .85rem; gap: 2px 8px; }
-  .fotos { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 10px -24px 0; padding: 0 24px; scroll-padding-inline: 24px; }
-  .fotos img { flex: 0 0 44%; scroll-snap-align: start; }
-  .itinerario .mini { width: 64px; height: 64px; }
+  .fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tira { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
   .hechos { grid-template-columns: minmax(0, 1fr); }
   .ruta { grid-template-columns: minmax(0, 1fr); }
   .ruta .precio { text-align: left; }
@@ -402,8 +403,6 @@ let DATA, sel = {};
 async function cargar() {
   DATA = window.LECTOURS_DATA || await fetch('data/lectours-planes.json').then(r => r.json());
   if (!MODO_PRUEBA) document.querySelectorAll('.aviso').forEach(e => e.remove());
-  const desde = cop(Math.min(...DATA.planes.map(p => p.precio)));
-  $('b-precio').textContent = 'Desde ' + desde;
   pintarTabs();
   const porAncla = DATA.planes.find(p => p.ancla && '#' + p.ancla === location.hash);
   elegir((porAncla || DATA.planes[0]).id, false);
@@ -429,7 +428,7 @@ function pintarRuta(p) {
       <button class="elegir" data-id="${p.id}">${esc(p.boton || 'Ver fechas de esta ruta')}</button>
     </article>`;
   $('lista-rutas').querySelector('.elegir').onclick = () => elegir(p.id, true);
-  const parada = (s, n) => `<li><span class="num">${n}</span><div><h3>${esc(s.lugar)}</h3><p>${esc(s.detalle)}</p></div>${s.foto ? `<img class="mini" src="${esc(s.foto)}" alt="${esc(s.lugar)}" loading="lazy" />` : ''}</li>`;
+  const parada = (s, n) => `<li><span class="num">${n}</span><div><h3>${esc(s.lugar)}</h3><p>${esc(s.detalle)}</p>${s.foto ? `<img class="foto" src="${esc(s.foto)}" alt="${esc(s.lugar)}" loading="lazy" />` : ''}</div></li>`;
   $('itinerario').innerHTML = p.dias
     ? p.dias.map(d => `<li class="dia">${esc(d.dia)}</li>` + d.momentos.map((s, i) => parada(s, i + 1)).join('')).join('')
     : p.paradas.map((s, i) => parada(s, i + 1)).join('');
@@ -450,6 +449,7 @@ function elegir(id, abrirHoja, cambiarAncla) {
 function pintarReserva() {
   const p = sel.plan;
   $('r-precio').textContent = cop(p.precio);
+  $('b-precio').textContent = cop(p.precio);
   $('r-opciones').innerHTML = DATA.planes.map(x => `<button class="opcion" aria-pressed="${x.id === p.id}" data-id="${x.id}"><span><b>${esc(x.nombre)}</b><small>${esc(x.duracion)}</small></span><span>${cop(x.precio)}</span></button>`).join('');
   $('r-opciones').querySelectorAll('.opcion').forEach(b => b.onclick = () => elegir(b.dataset.id, false, true));
   $('r-fechas').innerHTML = p.fechas.map(f => `<button class="fecha" aria-pressed="${f === sel.fecha}" data-f="${f}">${fecha(f)}${p.destacado ? ' y dom.' : ''}</button>`).join('');
@@ -578,6 +578,46 @@ Object.assign(window, { hoja, cambiar, abrirDatos, cerrar, pagar });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { cerrar(); hoja(false); } });
 cargar();
 }
+</script>
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
+  <button class="v-cerrar" aria-label="Cerrar">&times;</button>
+  <button class="v-nav v-prev" aria-label="Foto anterior">&#8249;</button>
+  <figure><img id="v-img" alt="" /><figcaption id="v-txt"></figcaption></figure>
+  <button class="v-nav v-sig" aria-label="Foto siguiente">&#8250;</button>
+</div>
+<style>
+.visor { position: fixed; inset: 0; z-index: 200; background: rgba(20, 18, 14, .94); display: flex; align-items: center; justify-content: center; }
+.visor[hidden] { display: none; }
+.visor figure { margin: 0; max-width: 92vw; text-align: center; }
+.visor img { max-width: 92vw; max-height: 80vh; object-fit: contain; border-radius: 8px; display: block; margin: 0 auto; }
+.visor figcaption { color: #fff; font-size: .92rem; margin-top: 10px; }
+.visor button { position: absolute; background: rgba(255, 255, 255, .12); color: #fff; border: 0; border-radius: 50%; width: 48px; height: 48px; font-size: 2rem; line-height: 1; cursor: pointer; }
+.v-cerrar { top: 14px; right: 14px; }
+.v-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+.v-sig { right: 10px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 560px) { .v-nav { top: auto !important; bottom: 18px; transform: none !important; } .v-prev { left: 30%; } .v-sig { right: 30%; } }
+</style>
+<script>
+(() => {
+  const v = document.getElementById('visor'), im = document.getElementById('v-img'), tx = document.getElementById('v-txt');
+  let lista = [], i = 0, x0 = null;
+  const ver = n => { i = (n + lista.length) % lista.length; im.src = lista[i].currentSrc || lista[i].src; im.alt = lista[i].alt; tx.textContent = lista[i].alt; v.querySelectorAll('.v-nav').forEach(b => b.hidden = lista.length < 2); };
+  const cerrar = () => { v.hidden = true; document.body.style.overflow = ''; };
+  document.addEventListener('click', e => {
+    const img = e.target.closest('.fotos img, .tira img, .itinerario .foto');
+    if (!img) return;
+    const caja = img.closest('.fotos, .tira, .itinerario');
+    lista = [...caja.querySelectorAll('.fotos img, .tira img, .itinerario .foto')];
+    ver(lista.indexOf(img)); v.hidden = false; document.body.style.overflow = 'hidden';
+  });
+  v.querySelector('.v-cerrar').onclick = cerrar;
+  v.querySelector('.v-prev').onclick = () => ver(i - 1);
+  v.querySelector('.v-sig').onclick = () => ver(i + 1);
+  v.addEventListener('click', e => { if (e.target === v) cerrar(); });
+  document.addEventListener('keydown', e => { if (v.hidden) return; if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowLeft') ver(i - 1); if (e.key === 'ArrowRight') ver(i + 1); });
+  v.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  v.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) ver(i + (dx < 0 ? 1 : -1)); x0 = null; });
+})();
 </script>
 </body>
 </html>
