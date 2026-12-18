@@ -57,8 +57,37 @@ nav .volver:hover { color: var(--tinta); text-decoration: underline; }
 .pregunta { font-family: 'Playfair Display', serif; font-style: italic; font-weight: 700; }
 </style>
 
+<style>
+/* Centenario: mariposas amarillas */
+main.wrap { position: relative; }
+.cabeza { position: relative; border-image: conic-gradient(#fde9a8 0 0) fill 0 // 0 100vw; margin-bottom: 24px; padding: 40px 0 32px; }
+.cabeza .tipo { color: #6b4c0c; }
+.cabeza .datos { color: #4d4839; }
+.mariposa { position: absolute; pointer-events: none; animation: vuelo 5s ease-in-out infinite, aleteo .85s ease-in-out infinite; }
+@keyframes vuelo { 0%,100% { translate: 0 0 } 50% { translate: 0 -12px } }
+@keyframes aleteo { 0%,100% { scale: 1 1 } 50% { scale: .72 1 } }
+.m1 { right: -92px; top: 30px; width: 112px; rotate: 14deg; }
+.m2 { right: 36px; top: 14px; width: 48px; rotate: -18deg; animation-delay: -2s, -.3s; }
+.m3 { left: -98px; top: 250px; width: 72px; rotate: -16deg; animation-delay: -1s, -.5s; }
+.m4 { right: -104px; top: 560px; width: 84px; rotate: 18deg; animation-delay: -3s, -.2s; }
+#rutas { position: relative; }
+.m5 { left: -84px; top: 620px; width: 54px; rotate: 12deg; animation-delay: -2.4s, -.6s; }
+.m6 { left: -104px; top: 170px; width: 80px; rotate: -14deg; animation-delay: -.6s, -.1s; }
+.rutas { position: relative; }
+.rutas::after { content: ''; position: absolute; right: -14px; top: -30px; width: 56px; aspect-ratio: 40 / 31; background: url(assets/centenario/mar-oro.svg) center / contain no-repeat; rotate: 16deg; pointer-events: none; animation: aleteo .9s ease-in-out infinite; }
+.m7 { right: 22px; top: 12px; width: 46px; rotate: 12deg; animation-delay: -1.4s, -.4s; }
+@media (max-width: 900px) { .m7 { display: none; } .rutas::after { width: 42px; right: -10px; top: -25px; } }
+@media (max-width: 1380px) { .m1 { right: 0; width: 70px; top: 8px; } .m2 { right: 82px; width: 36px; top: 8px; } .m3, .m4, .m5, .m6 { display: none; } }
+@media (max-width: 1100px) { .cabeza h1 { max-width: 88%; } }
+@media (max-width: 700px) { .cabeza { padding-top: 24px; } .m1 { width: 58px; top: 6px; } .m2 { right: 66px; width: 30px; top: 8px; } .cabeza h1 { max-width: none; } }
+</style>
 <main class="wrap">
+  <img class="mariposa m3" src="assets/centenario/mar-oro.svg" alt="" aria-hidden="true" />
+  <img class="mariposa m4" src="assets/centenario/mar-oro.svg" alt="" aria-hidden="true" />
   <header class="cabeza">
+    <img class="mariposa m1" src="assets/centenario/mar-oro.svg" alt="" aria-hidden="true" />
+    <img class="mariposa m2" src="assets/centenario/mar-oro.svg" alt="" aria-hidden="true" />
+
     <div class="tipo">Lectour · Experiencia literaria</div>
     <h1>Tras los pasos de Gabo en Bogotá y Zipaquirá</h1>
     <p class="datos">Organiza Lectua · En español · Grupos pequeños</p>
@@ -200,6 +229,8 @@ legend { font-weight: 700; margin-bottom: 8px; }
 </style>
 
       <section class="bloque" id="rutas">
+        <img class="mariposa m5" src="assets/centenario/mar-oro.svg" alt="" aria-hidden="true" />
+        <img class="mariposa m6" src="assets/centenario/mar-oro.svg" alt="" aria-hidden="true" />
         <h2>Elige tu ruta</h2>
         <div class="tabs" role="tablist" id="tabs" aria-label="Rutas"></div>
         <div class="rutas" id="lista-rutas" role="tabpanel"></div>
@@ -322,7 +353,7 @@ legend { font-weight: 700; margin-bottom: 8px; }
 }
 </style>
 
-    <aside class="reserva" id="reserva" aria-label="Reservar">
+    <aside class="reserva" id="reserva" aria-label="Reservar"><img class="mariposa m7" src="assets/centenario/mar-oro.svg" alt="" aria-hidden="true" />
       <button class="cerrar-hoja" onclick="hoja(false)" aria-label="Cerrar">&times;</button>
       <div class="desde"><b id="r-precio"></b> <span>por persona</span></div>
       <div class="campo"><span class="lbl">Ruta</span><div class="opciones" id="r-opciones"></div></div>
